@@ -213,10 +213,7 @@
 
   /* ===== tabs ===== */
   nav.tabs{position:sticky;top:0;z-index:40;background:var(--bg2);border-bottom:3px solid var(--line2);padding:.55rem .75rem;}
-  .tabs-in{max-width:72rem;margin:0 auto;display:flex;gap:.45rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-bottom:.25rem;}
-  .tabs-in::-webkit-scrollbar{height:6px;}
-  .tabs-in::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px;}
-  .tabs-in::-webkit-scrollbar-track{background:transparent;}
+  .tabs-in{max-width:72rem;margin:0 auto;display:flex;gap:.45rem;flex-wrap:wrap;}
   .tabbtn{flex:0 0 auto;white-space:nowrap;font-family:"DotGothic16",sans-serif;font-size:1rem;background:var(--card);border:2px solid var(--line2);border-radius:8px;padding:.5rem .8rem;color:var(--ink);box-shadow:var(--shadow);}
   .tabbtn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
   .tabpage[hidden]{display:none;}
@@ -273,7 +270,7 @@
   a.reclink:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
   .tr-rec-rate{flex:none;margin-left:auto;font-size:.78rem;font-weight:900;color:var(--accent);white-space:nowrap;}
   .tr-rec-none{font-size:.82rem;font-weight:700;color:var(--ink2);}
-  .comp-card{scroll-margin-top:5.5rem;transition:border-color .35s,box-shadow .35s;}
+  .comp-card{scroll-margin-top:calc(var(--tabs-h,3.6rem) + 1.9rem);transition:border-color .35s,box-shadow .35s;}
   .comp-card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),var(--shadow);}
   /* ===== comps ===== */
   .comp-list2{display:flex;flex-direction:column;gap:.8rem;margin-top:.9rem;}
@@ -339,7 +336,7 @@
   .rarity-nav a{text-decoration:none;border:2px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:.28rem .8rem;font-weight:900;font-size:.82rem;box-shadow:var(--shadow);}
   .rarity-nav a:hover{border-color:var(--accent);}
   .rarity-nav a .n{color:var(--ink2);font-size:.72rem;margin-left:.3rem;}
-  .rarity-section{margin-top:1.6rem;scroll-margin-top:12.5rem;}
+  .rarity-section{margin-top:1.6rem;scroll-margin-top:calc(var(--tabs-h,3.6rem) + 8.9rem);}
   .rarity-section:first-child{margin-top:.4rem;}
   .rarity-head{display:flex;align-items:center;gap:.6rem;margin:0 0 .2rem;padding-bottom:.35rem;border-bottom:3px solid var(--line2);}
   .rarity-head .rdot{flex:none;width:.95rem;height:.95rem;border-radius:50%;background:var(--special);}
@@ -439,14 +436,14 @@
   .tk-price{font-size:.74rem;font-weight:900;color:var(--ink2);margin-top:.3rem;}
   .tk-price b{color:var(--accent);font-size:.9rem;}
   .tk-note{font-size:.68rem;line-height:1.5;color:var(--ink2);font-weight:700;margin-top:.35rem;text-align:left;width:100%;border-top:1.5px dashed var(--line);padding-top:.3rem;}
-  /* タブが増えたため折り返さず1列の横スクロールにする（上の .tabs-in 定義が正本） */
+  /* タブは複数行に折り返して全タブを一覧表示する（上の .tabs-in 定義が正本） */
   /* ===== glossary ===== */
   a.glink{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}
   a.glink:hover{text-decoration-style:solid;}
   a.glink:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
   .gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:.7rem;margin-top:.9rem;}
   @media (max-width:480px){ .gloss-grid{grid-template-columns:1fr;} }
-  .gloss-card{background:var(--card);border:2px solid var(--line2);border-radius:10px;box-shadow:var(--shadow);padding:.8rem .95rem;scroll-margin-top:9rem;transition:border-color .35s,box-shadow .35s;}
+  .gloss-card{background:var(--card);border:2px solid var(--line2);border-radius:10px;box-shadow:var(--shadow);padding:.8rem .95rem;scroll-margin-top:calc(var(--tabs-h,3.6rem) + 5.4rem);transition:border-color .35s,box-shadow .35s;}
   .gloss-card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),var(--shadow);}
   .gloss-head{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;}
   .gloss-term{font-family:"DotGothic16",sans-serif;font-size:1.3rem;line-height:1.3;}
@@ -784,8 +781,8 @@
   .dl-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
   .dl-note{margin-top:1.15rem;font-size:.84rem;font-weight:700;color:var(--ink2);}
 
-  /* ===== 独立タブ群（比較／CD計算／調整ライン／相性探索）＋図鑑統合の逆引きチップ ===== */
-  .tl-sec{scroll-margin-top:8.5rem;}
+  /* ===== 独立タブ群（比較／CD計算（調整ライン含む）／相性探索）＋図鑑統合の逆引きチップ ===== */
+  .tl-sec{scroll-margin-top:calc(var(--tabs-h,3.6rem) + 4.9rem);}
   .tl-panel{background:var(--card);border:2px solid var(--line2);border-radius:10px;box-shadow:var(--shadow);padding:.85rem .95rem;margin-top:.9rem;}
   .tl-panel h3{font-family:"DotGothic16",sans-serif;font-size:1.15rem;margin:0 0 .45rem;line-height:1.35;}
   .tl-note{font-size:.82rem;font-weight:700;color:var(--ink2);line-height:1.65;margin:.3rem 0 0;}
@@ -926,7 +923,6 @@
     <button class="tabbtn" role="tab" id="tabbtn-run" aria-selected="false" aria-controls="page-run" data-tab="run">ラン記録</button>
     <button class="tabbtn" role="tab" id="tabbtn-cmp" aria-selected="false" aria-controls="page-cmp" data-tab="cmp">比較</button>
     <button class="tabbtn" role="tab" id="tabbtn-cd" aria-selected="false" aria-controls="page-cd" data-tab="cd">CD計算</button>
-    <button class="tabbtn" role="tab" id="tabbtn-bp" aria-selected="false" aria-controls="page-bp" data-tab="bp">調整ライン</button>
     <button class="tabbtn" role="tab" id="tabbtn-pair" aria-selected="false" aria-controls="page-pair" data-tab="pair">相性探索</button>
     <button class="tabbtn" role="tab" id="tabbtn-tiers" aria-selected="false" aria-controls="page-tiers" data-tab="tiers">ティア表</button>
     <button class="tabbtn" role="tab" id="tabbtn-trinkets" aria-selected="false" aria-controls="page-trinkets" data-tab="trinkets">トリンケット</button>
@@ -1300,11 +1296,11 @@
 
 <div class="tabpage" id="page-cd" role="tabpanel" aria-labelledby="tabbtn-cd" hidden>
   <div class="pagewrap">
-    <div class="datanote">クールダウンの<b>早見表と計算機</b>。数値・効果文は図鑑タブと同じデータ（公式日本語の効果文／batomon.com・Balance 28 の数値）を使う。選んだバトモンは<b>調整ライン</b>タブにも引き継がれる。</div>
-    <p class="tl-note" style="margin-top:.7rem;">選んだバトモン・形態・レベル・CD速度は<b>調整ライン</b>タブと連動している。<button type="button" class="chip" data-goto-tab="bp" style="margin-left:.4rem;">調整ラインを見る →</button></p>
+    <div class="datanote">クールダウンの<b>早見表と計算機</b>と、CD速度の<b>調整ライン表</b>。数値・効果文は図鑑タブと同じデータ（公式日本語の効果文／batomon.com・Balance 28 の数値）を使う。早見表・計算機・調整ラインは、選んだバトモン・形態・レベル・CD速度を共有している。</div>
+    <p class="tl-note" style="margin-top:.7rem;">選んだバトモン・形態・レベル・CD速度は、このページ下部の<b>調整ライン表</b>とも連動している。<button type="button" class="chip" data-scroll-to="tl-bp" style="margin-left:.4rem;">調整ラインへ ↓</button></p>
     <section class="tl-sec" id="tl-cd" aria-label="クールダウン早見表と計算機">
       <h2 class="hist-sec">クールダウン早見表</h2>
-      <p class="hist-lead">全144体の<b>実効クールダウン（＝初回発動までの秒数）</b>を、レベルと通常／シャイニー別に並べた早見表。CD速度0%のときの値で、初回発動はこの秒数ちょうどに来る。行を選ぶと下の計算機にそのバトモンが入り、<b>調整ライン</b>タブにも同じバトモンが引き継がれる。</p>
+      <p class="hist-lead">全144体の<b>実効クールダウン（＝初回発動までの秒数）</b>を、レベルと通常／シャイニー別に並べた早見表。CD速度0%のときの値で、初回発動はこの秒数ちょうどに来る。行を選ぶと下の計算機にそのバトモンが入り、<b>調整ライン表</b>にも同じバトモンが引き継がれる。</p>
       <div class="tl-controls">
         <label class="searchbox" style="flex:1 1 12rem;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -1377,16 +1373,9 @@
         <p class="tl-note">計算式は BatoForge のクールダウン計算機が公開している式：<b>実効CD ＝ 最大（0.1秒, 0.1秒単位に丸めた（基本CD ÷ 最大（0.1, 1 ＋ CD速度）））</b>。CD速度は%表記（+50%なら ÷1.5）で計算する。発動回数は「実効CD × 回数 ≦ 30秒」で数え、初回発動は実効CDちょうどのタイミング。マルチキャストやチャージ、トリガーによる追加発動は含まない。出典：<a href="https://batoforge.com/cooldown-calculator" target="_blank" rel="noopener">BatoForge Cooldown Calculator</a></p>
       </div>
     </section>
-  </div>
-</div>
-
-<div class="tabpage" id="page-bp" role="tabpanel" aria-labelledby="tabbtn-bp" hidden>
-  <div class="pagewrap">
-    <div class="datanote">CD速度の<b>調整ライン表</b>。<b>CD計算</b>タブで選んだバトモン・形態・レベル・CD速度がそのまま引き継がれる。数値は図鑑タブと同じデータ（batomon.com・Balance 28）を使う。</div>
-    <p class="tl-note" style="margin-top:.7rem;">この表は<b>CD計算</b>タブの計算機と連動している。バトモンやCD速度を変えたいときはそちらで選ぶ。<button type="button" class="chip" data-goto-tab="cd" style="margin-left:.4rem;">CD計算へ戻る →</button></p>
     <section class="tl-sec" id="tl-bp" aria-label="調整ライン表">
       <h2 class="hist-sec">調整ライン表</h2>
-      <p class="hist-lead">「ここまでCD速度を盛ると挙動が変わる」という<b>基準値の一覧</b>。<b>CD計算</b>タブの計算機で選んだバトモン・形態・レベルと連動していて、発動回数が増える境目（ライン）を全部並べる。今のCD速度で届いているラインには色が付く。</p>
+      <p class="hist-lead">「ここまでCD速度を盛ると挙動が変わる」という<b>基準値の一覧</b>。上の計算機で選んだバトモン・形態・レベルと連動していて、発動回数が増える境目（ライン）を全部並べる。今のCD速度で届いているラインには色が付く。バトモンやCD速度を変えたいときは、上の計算機で選ぶ。</p>
       <div class="tl-panel">
         <h3 id="bpTitle">調整ライン</h3>
         <p class="tl-note" id="bpLead" style="margin-top:0;"></p>
@@ -1696,7 +1685,7 @@
         <input id="ctName" type="text" maxlength="50" />
       </div>
       <div class="bb-field">
-        <label for="ctContact">連絡先 <span class="bb-req">必須</span></label>
+        <label for="ctContact">連絡先 <span class="bb-opt">任意</span></label>
         <input id="ctContact" type="text" maxlength="200" placeholder="メールアドレスなど" />
       </div>
       <div class="bb-field">
@@ -2353,19 +2342,12 @@ var TIER_ORDER = {"S":0,"A":1,"B":2,"C":3,"D":4,"E":5};
 
 /* tabs */
 function showTab(name){
-  ["dex","howto","trainers","comps","builder","run","cmp","cd","bp","pair","tiers","trinkets","items","events","glossary","history","download","board","contact"].forEach(function(t){
+  ["dex","howto","trainers","comps","builder","run","cmp","cd","pair","tiers","trinkets","items","events","glossary","history","download","board","contact"].forEach(function(t){
     var pg = document.getElementById('page-'+t);
     var btn = document.getElementById('tabbtn-'+t);
     if(pg) pg.hidden = (t!==name);
     if(btn) btn.setAttribute('aria-selected', t===name ? 'true':'false');
   });
-  /* 選択したタブが横スクロール範囲の外にある場合は、タブバー内だけをスクロールして見える位置へ寄せる */
-  var activeBtn = document.getElementById('tabbtn-'+name);
-  if(activeBtn && activeBtn.parentElement){
-    var bar = activeBtn.parentElement;
-    var target = activeBtn.offsetLeft - (bar.clientWidth - activeBtn.offsetWidth) / 2;
-    bar.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
-  }
   window.scrollTo({top:0});
 }
 document.querySelectorAll('.tabbtn').forEach(function(b){
@@ -6551,7 +6533,7 @@ document.getElementById('rnExport').addEventListener('click', function(){
 rnSyncTrainerOptions();
 rnRenderAll();
 
-/* ===== 独立タブ群：比較／CD計算／調整ライン／相性探索（旧ツールタブを分割。逆引き検索は図鑑タブに統合） =====
+/* ===== 独立タブ群：比較／CD計算（調整ライン含む）／相性探索（旧ツールタブを分割。逆引き検索は図鑑タブに統合） =====
    すべて図鑑と同じ DATA（公式日本語の効果文＋Balance 28 の数値）からその場で計算する。 */
 /* --- 共通ヘルパー --- */
 function tlForm(d, formKey){ return d && d.st ? d.st[formKey] : null; }
@@ -6625,9 +6607,12 @@ function tlHighlight(text, q){
   return escHtml(text.slice(0, idx)) + '<mark>' + escHtml(text.slice(idx, idx + q.length)) + '</mark>' + escHtml(text.slice(idx + q.length));
 }
 /* 旧「逆引き検索」タブは図鑑タブに統合した（効果チップは図鑑の絞り込み内で描画する。下の「1. 効果の逆引き」参照） */
-/* CD計算 ⇔ 調整ライン の相互移動ボタン（選択状態は tlCalc で共有され、そのまま引き継がれる） */
-document.querySelectorAll('[data-goto-tab]').forEach(function(b){
-  b.addEventListener('click', function(){ showTab(b.getAttribute('data-goto-tab')); });
+/* CD計算タブ内のセクション移動ボタン（早見表・計算機・調整ラインは同じタブ内で、選択状態は tlCalc で共有される） */
+document.querySelectorAll('[data-scroll-to]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.getElementById(b.getAttribute('data-scroll-to'));
+    if(el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
 });
 
 /* --- 1. 効果の逆引き（図鑑タブの絞り込みに統合。チップ定義と判定ヘルパー） --- */
@@ -7273,6 +7258,7 @@ bdRestoreFromHash();
   .bb-field{margin:.85rem 0;display:flex;flex-direction:column;gap:.35rem;}
   .bb-field label,.bb-label{font-weight:900;font-size:.92rem;}
   .bb-req{color:var(--accent);font-size:.75rem;}
+  .bb-opt{color:#8a8f98;font-size:.75rem;}
   .bb-field input[type="text"],.bb-field input[type="search"],.bb-field textarea{background:var(--card);border:2px solid var(--line2);border-radius:8px;color:var(--ink);font:inherit;font-weight:700;padding:.5rem .7rem;width:100%;}
   .bb-field select{width:100%;}
   .bb-count{text-align:right;font-size:.75rem;color:var(--ink2);font-weight:700;}
@@ -7819,7 +7805,7 @@ bdRestoreFromHash();
       function fail(t){ msg.classList.add('err'); msg.textContent = t; }
       if (!name) return fail('名前を入力してください。');
       if (name.length > 50) return fail('名前は50字以内で入力してください。');
-      if (!contact) return fail('連絡先を入力してください。');
+      if (!contact) contact = '';
       if (contact.length > 200) return fail('連絡先は200字以内で入力してください。');
       if (!body) return fail('本文を入力してください。');
       if (body.length > 2000) return fail('本文は2000字以内で入力してください。');
