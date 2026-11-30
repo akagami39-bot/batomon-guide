@@ -258,6 +258,34 @@
   .tr-chart svg{width:100%;height:auto;display:block;}
   .tr-chart .tc-list{font-size:.72rem;font-weight:700;color:var(--ink2);line-height:1.6;margin-top:.3rem;}
   .tr-chart .tc-list b{color:var(--ink);font-weight:900;}
+  /* ===== trainer winrate: weekly headline + tap-to-expand daily list ===== */
+  .wr-toggle{display:flex;align-items:baseline;gap:.6rem;width:calc(100% + .6rem);background:transparent;border:0;border-radius:8px;padding:.2rem .3rem;margin:.3rem -.3rem 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}
+  .wr-toggle:hover{background:var(--card2);}
+  .wr-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .wr-toggle .wr-runs{margin-left:auto;}
+  .wr-lbl .wr-sub{display:block;font-size:.64rem;font-weight:900;color:var(--ink2);line-height:1.4;}
+  .wr-arrow{flex:none;font-size:.72rem;color:var(--ink2);transition:transform .18s ease;align-self:center;}
+  .wr-toggle[aria-expanded="true"] .wr-arrow,.bal-toggle[aria-expanded="true"] .wr-arrow{transform:rotate(180deg);}
+  @media (prefers-reduced-motion: reduce){ .wr-arrow{transition:none;} }
+  .wr-daily{margin-top:.55rem;border-top:2px dashed var(--line);padding-top:.5rem;}
+  .wd-head{font-size:.72rem;font-weight:900;color:var(--ink2);margin-bottom:.25rem;}
+  .wr-dlist{list-style:none;margin:0;padding:0;}
+  .wr-dlist li{display:flex;align-items:baseline;gap:.6rem;padding:.28rem .2rem;border-bottom:1px dashed var(--line);font-size:.82rem;font-weight:700;}
+  .wr-dlist li:last-child{border-bottom:0;}
+  .wd-date{font-weight:900;min-width:8.2rem;}
+  .wd-fin{font-size:.62rem;font-weight:900;background:var(--accent);color:#fff;border-radius:4px;padding:.06rem .38rem;line-height:1.5;vertical-align:.1em;}
+  .wd-val{font-family:"DotGothic16",sans-serif;font-size:1.02rem;}
+  .wd-delta{margin-left:auto;font-size:.74rem;font-weight:900;color:var(--ink2);white-space:nowrap;}
+  .wr-dnote{font-size:.68rem;font-weight:700;color:var(--ink2);line-height:1.55;margin:.35rem 0 0;}
+  /* ===== trainer past balances: final-day value only, tap for all daily records ===== */
+  .tr-past{margin-top:.6rem;border-top:2px dashed var(--line);padding-top:.5rem;}
+  .tr-past-lbl{font-size:.72rem;font-weight:900;color:var(--ink2);margin-bottom:.35rem;}
+  .bal-row + .bal-row{margin-top:.4rem;}
+  .bal-toggle{display:flex;align-items:center;gap:.6rem;width:100%;background:var(--card2);border:2px solid var(--line2);border-radius:8px;color:var(--ink);font:inherit;font-weight:900;font-size:.82rem;padding:.35rem .6rem;cursor:pointer;text-align:left;}
+  .bal-toggle:hover{border-color:var(--accent);}
+  .bal-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .bal-toggle .bal-final{margin-left:auto;font-family:"DotGothic16",sans-serif;font-size:1.02rem;font-weight:400;white-space:nowrap;}
+  .bal-panel{margin-top:.45rem;}
   /* ===== trainer recommended comps (per region) ===== */
   .tr-rec{margin-top:.6rem;border-top:2px dashed var(--line);padding-top:.5rem;}
   .tr-rec-lbl{font-size:.72rem;font-weight:900;color:var(--ink2);margin-bottom:.25rem;}
@@ -1050,7 +1078,7 @@
 
 <div class="tabpage" id="page-trainers" role="tabpanel" aria-labelledby="tabbtn-trainers" hidden>
   <div class="pagewrap">
-    <div class="datanote">ランク戦の観測データ：<b>2026年11月19日〜29日</b>／<b>Balance 28</b>／観測日 2026年11月29日。勝率はこの期間の公開ランクプロフィールの実績で、予測値ではない。変動は前回集計（Balance 27）との比較で、ティアが変わった場合は「旧 → 新」も併記した。各カードにはトレーナーのドット絵と、勝率の推移の折れ線グラフを掲載。グラフの点は記録が残っているものすべてで、古い順に <b>Balance 26 最終</b>（公表されていた16人分のみ）→ <b>Balance 27 前7日</b>（2026年11月24日集計時点の前7日窓）→ <b>Balance 27 最終</b> → <b>Balance 28 の日次スナップショット（11/26〜11/30）</b>。Balance 28 の点は毎朝の更新で日次分が追加されていく。シェフとブラックベルトは11月26日分の日次スナップショットが観測不足のため点がなく、グラフは Balance 27 までの値と11月27日以降の点を結んでいる。指標の異なる Balance 25 の CritCap 平均勝利数は、このグラフには混ぜていない。使用可能地方のバッジと絞り込みは、各トレーナーページの Availability（Regions）に基づく（両地方22人／バンソウ限定：ミュージシャン1人／ジント限定：ブラックベルト1人）。出典：<a href="https://batomon.com/trainers" target="_blank" rel="noopener">batomon.com/trainers</a>（取得日：2026年11月30日）</div>
+    <div class="datanote">ランク戦の観測データ：<b>2026年11月19日〜29日</b>／<b>Balance 28</b>／観測日 2026年11月29日。勝率はこの期間の公開ランクプロフィールの実績で、予測値ではない。変動は前回集計（Balance 27）との比較で、ティアが変わった場合は「旧 → 新」も併記した。カード見出しの勝率は<b>週次値</b>（毎週月曜日に更新）で、見出しをタップすると現行バランス（Balance 28）の<b>日別勝率</b>が開く。過去のバランスは<b>最終日の勝率だけ</b>をカードに出し、タップするとそのバランス内の記録が全部見られる（バランスが切り替わった直後で新バランスの週次値がまだ無い間も、見出しは旧バランス最終日の勝率になる）。各カードにはトレーナーのドット絵と、勝率の推移の折れ線グラフも掲載。グラフの点は記録が残っているものすべてで、古い順に <b>Balance 26 最終</b>（公表されていた16人分のみ）→ <b>Balance 27 前7日</b>（2026年11月24日集計時点の前7日窓）→ <b>Balance 27 最終</b> → <b>Balance 28 の日次スナップショット（11/26〜11/30）</b>。Balance 28 の点は毎朝の更新で日次分が追加されていく。シェフとブラックベルトは11月26日分の日次スナップショットが観測不足のため点がなく、グラフは Balance 27 までの値と11月27日以降の点を結んでいる。指標の異なる Balance 25 の CritCap 平均勝利数は、このグラフには混ぜていない。使用可能地方のバッジと絞り込みは、各トレーナーページの Availability（Regions）に基づく（両地方22人／バンソウ限定：ミュージシャン1人／ジント限定：ブラックベルト1人）。出典：<a href="https://batomon.com/trainers" target="_blank" rel="noopener">batomon.com/trainers</a>（取得日：2026年11月30日）</div>
     <div class="tr-controls" style="margin-top:1.1rem;">
       <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2);">地方で絞り込み</span>
       <div class="chips" id="trRegionChips" role="group" aria-label="使用可能地方で絞り込み">
@@ -2434,9 +2462,11 @@ var TR_B26 = {"Swim Coach":30.4,"Monster Ranger":32.8,"Chemist":27.5,"Gentleman"
 /* Balance 27 の「前7日」窓の勝率（2026年11月24日集計時点で表示されていた値。全24人分。
    B27最終値と当時の7日変動から復元された記録値で、実測のない点は作っていない） */
 var TR_B27_EARLY = {"Swim Coach":27.2,"Monster Ranger":28.1,"Chemist":23.5,"Gentleman":24.6,"Mad Scientist":23.1,"Masked Man":21.0,"Twins":20.2,"Burglar":16.1,"Gamer":22.0,"Treasure Hunter":19.1,"Egg Breeder":18.3,"Redhead":20.2,"Rich Lady":21.4,"Scavenger":16.6,"Painter":15.4,"Youngster":17.9,"Witch":13.4,"Musician":18.6,"Lucky Girl":18.1,"Black Belt":12.0,"Bug Catcher":17.2,"Smuggler":15.4,"Chef":11.3,"Shopkeeper":18.0};
-/* 日次スナップショットの追加分（毎朝の更新でここに足していく）。
-   追加手順：前日分の現行点を {"トレーナー英語名":[{l:"B28 11/27", v:勝率}, ...]} の形で移し、
-   TR_CURRENT_LABEL と TRAINERS_META の winrate/runs を当日分に差し替える。
+/* 日次スナップショットの追加分（日別一覧用に毎朝ここへ足していく）。
+   追加手順：前日分の点を {"トレーナー英語名":[{l:"B28 11/27", v:勝率}, ...]} の形で追加する。
+   見出しの週次値（TRAINERS_META の winrate/runs と TR_CURRENT_LABEL）は毎週月曜日だけ差し替える。
+   バランスが切り替わったら、新バランスの日次点を新しい TR_DAILY 相当の置き場に始め、
+   trBalanceGroups の対象バランスを差し替える（旧バランスは最終日の値だけがカードに出る）。
    観測不足で値がなかった日は点を足さない。 */
 var TR_DAILY = {"Black Belt":[{"l":"B28 11/27","v":10.4},{"l":"B28 11/28","v":10.7},{"l":"B28 11/29","v":11.0}],"Bug Catcher":[{"l":"B28 11/26","v":17.4},{"l":"B28 11/27","v":18.8},{"l":"B28 11/28","v":19.1},{"l":"B28 11/29","v":18.3}],"Burglar":[{"l":"B28 11/26","v":25.6},{"l":"B28 11/27","v":20.2},{"l":"B28 11/28","v":20.4},{"l":"B28 11/29","v":21.2}],"Chef":[{"l":"B28 11/27","v":16.0},{"l":"B28 11/28","v":16.8},{"l":"B28 11/29","v":16.0}],"Chemist":[{"l":"B28 11/26","v":26.4},{"l":"B28 11/27","v":22.2},{"l":"B28 11/28","v":21.9},{"l":"B28 11/29","v":22.0}],"Egg Breeder":[{"l":"B28 11/26","v":14.4},{"l":"B28 11/27","v":17.6},{"l":"B28 11/28","v":17.9},{"l":"B28 11/29","v":17.9}],"Gamer":[{"l":"B28 11/26","v":20.6},{"l":"B28 11/27","v":19.1},{"l":"B28 11/28","v":19.3},{"l":"B28 11/29","v":19.9}],"Gentleman":[{"l":"B28 11/26","v":24.5},{"l":"B28 11/27","v":22.6},{"l":"B28 11/28","v":22.1},{"l":"B28 11/29","v":22.0}],"Lucky Girl":[{"l":"B28 11/26","v":13.9},{"l":"B28 11/27","v":12.4},{"l":"B28 11/28","v":12.6},{"l":"B28 11/29","v":12.1}],"Mad Scientist":[{"l":"B28 11/26","v":20.3},{"l":"B28 11/27","v":23.9},{"l":"B28 11/28","v":23.7},{"l":"B28 11/29","v":23.7}],"Masked Man":[{"l":"B28 11/26","v":17.5},{"l":"B28 11/27","v":19.3},{"l":"B28 11/28","v":18.9},{"l":"B28 11/29","v":18.8}],"Monster Ranger":[{"l":"B28 11/26","v":24.6},{"l":"B28 11/27","v":26.1},{"l":"B28 11/28","v":25.7},{"l":"B28 11/29","v":25.9}],"Musician":[{"l":"B28 11/26","v":20.0},{"l":"B28 11/27","v":18.2},{"l":"B28 11/28","v":17.0},{"l":"B28 11/29","v":16.9}],"Painter":[{"l":"B28 11/26","v":13.5},{"l":"B28 11/27","v":15.6},{"l":"B28 11/28","v":15.6},{"l":"B28 11/29","v":15.5}],"Redhead":[{"l":"B28 11/26","v":19.9},{"l":"B28 11/27","v":17.0},{"l":"B28 11/28","v":17.2},{"l":"B28 11/29","v":16.9}],"Rich Lady":[{"l":"B28 11/26","v":18.4},{"l":"B28 11/27","v":18.6},{"l":"B28 11/28","v":19.7},{"l":"B28 11/29","v":19.9}],"Scavenger":[{"l":"B28 11/26","v":20.4},{"l":"B28 11/27","v":17.2},{"l":"B28 11/28","v":17.8},{"l":"B28 11/29","v":17.8}],"Shopkeeper":[{"l":"B28 11/26","v":18.6},{"l":"B28 11/27","v":16.1},{"l":"B28 11/28","v":16.3},{"l":"B28 11/29","v":15.9}],"Smuggler":[{"l":"B28 11/26","v":17.1},{"l":"B28 11/27","v":15.5},{"l":"B28 11/28","v":15.8},{"l":"B28 11/29","v":16.3}],"Swim Coach":[{"l":"B28 11/26","v":25.3},{"l":"B28 11/27","v":26.0},{"l":"B28 11/28","v":26.2},{"l":"B28 11/29","v":26.0}],"Treasure Hunter":[{"l":"B28 11/26","v":14.1},{"l":"B28 11/27","v":17.5},{"l":"B28 11/28","v":18.2},{"l":"B28 11/29","v":17.8}],"Twins":[{"l":"B28 11/26","v":25.4},{"l":"B28 11/27","v":21.2},{"l":"B28 11/28","v":20.6},{"l":"B28 11/29","v":20.9}],"Witch":[{"l":"B28 11/26","v":13.8},{"l":"B28 11/27","v":11.4},{"l":"B28 11/28","v":12.1},{"l":"B28 11/29","v":12.2}],"Youngster":[{"l":"B28 11/26","v":20.9},{"l":"B28 11/27","v":19.4},{"l":"B28 11/28","v":19.6},{"l":"B28 11/29","v":20.6}]};
 /* 現行バランスの最新スナップショットのラベル（TRAINERS_META の winrate がこの点） */
@@ -2451,10 +2481,45 @@ function trHistoryPoints(t){
   if(t.winrate != null) pts.push({l:TR_CURRENT_LABEL, v:t.winrate});
   return pts;
 }
-function trHistoryList(t){
-  return '<div class="tc-list">' + trHistoryPoints(t).map(function(p, i){
-    return (i ? ' → ' : '') + p.l + ' <b>' + p.v.toFixed(1) + '%</b>';
-  }).join('') + '</div>';
+/* 勝率の表示単位はバランス別グループ。
+   見出し＝現行バランスの週次値（TRAINERS_META.winrate、毎週月曜日に更新）。
+   現行バランスの週次値がまだ無い間（バランス切替直後）は、旧バランスの最終日だけを見出しに出し、
+   新バランスの日別がたまって週次値ができたら見出しは新バランスの週次値に戻る。
+   過去バランスは最終日の値だけをカードに出し、日別はタップで開く（そのバランス内の記録を全部出す）。 */
+function trBalanceGroups(t){
+  var groups = [];
+  var cur = [];
+  (TR_DAILY[t.en] || []).forEach(function(p){ cur.push({d: p.l.replace(/^B28\s*/, ''), v: p.v}); });
+  if(t.winrate != null) cur.push({d: TR_CURRENT_LABEL.replace(/^B28\s*/, ''), v: t.winrate, fin: true});
+  groups.push({bal: 'Balance 28', cur: true, points: cur, finalV: cur.length ? cur[cur.length - 1].v : null});
+  var b27 = [];
+  if(TR_B27_EARLY[t.en] != null) b27.push({d: '前7日窓（11/24集計）', v: TR_B27_EARLY[t.en]});
+  if(TR_B27[t.en] != null) b27.push({d: '最終日', v: TR_B27[t.en], fin: true});
+  if(b27.length) groups.push({bal: 'Balance 27', cur: false, points: b27, finalV: TR_B27[t.en]});
+  if(TR_B26[t.en] != null) groups.push({bal: 'Balance 26', cur: false, points: [{d: '最終日', v: TR_B26[t.en], fin: true}], finalV: TR_B26[t.en]});
+  return groups;
+}
+function trDateLabel(d){
+  var m = /^(\d+)\/(\d+)$/.exec(d);
+  return m ? (m[1] + '月' + m[2] + '日') : d;
+}
+/* 日別勝率の一覧（日付つき）。前日比も併記する */
+function trDailyList(g){
+  if(!g.points.length) return '<p class="wr-dnote">このバランスの日別記録はまだない。</p>';
+  var rows = g.points.map(function(p, i){
+    var dHtml = '';
+    if(i > 0){
+      var d = Math.round((p.v - g.points[i - 1].v) * 10) / 10;
+      if(d > 0) dHtml = '<span class="chg-up">▲ +' + d.toFixed(1) + '</span>';
+      else if(d < 0) dHtml = '<span class="chg-down">▼ −' + Math.abs(d).toFixed(1) + '</span>';
+      else dHtml = '<span>±0.0</span>';
+    }
+    return '<li><span class="wd-date">' + trDateLabel(p.d) + (p.fin ? ' <span class="wd-fin">' + (g.cur ? '最新' : '最終') + '</span>' : '') + '</span>'
+      + '<span class="wd-val">' + p.v.toFixed(1) + '%</span>'
+      + '<span class="wd-delta">' + dHtml + '</span></li>';
+  }).join('');
+  return '<ul class="wr-dlist">' + rows + '</ul>'
+    + '<p class="wr-dnote">各日の値は、その日時点の集計スナップショット。右端は前日比。</p>';
 }
 function trChartSVG(t){
   var pts = trHistoryPoints(t);
@@ -2548,17 +2613,45 @@ function renderTrainers(){
     var up = t.change.indexOf("▲")===0, down = t.change.indexOf("▼")===0;
     var chg = '<span class="'+(up?'chg-up':(down?'chg-down':''))+'">'+t.change+'</span>';
     var img = TR_IMG[t.en] ? '<img class="tr-img" src="'+TR_IMG[t.en]+'" alt="'+t.jp+'のドット絵" loading="lazy" />' : '';
+    /* 見出しは週次値。週次値が無い間（バランス切替直後）は旧バランスの最終日だけを見出しに出す */
+    var groups = trBalanceGroups(t);
+    var headG = has ? groups[0] : groups[1];
+    var pastGroups = has ? groups.slice(1) : groups.slice(2);
+    var headBtn = '';
+    if(has){
+      headBtn = '<button type="button" class="wr-toggle" aria-expanded="false" aria-label="'+t.jp+'のBalance 28の日別勝率を開く">'
+        + '<span class="wr-num">'+t.winrate.toFixed(1)+'%</span>'
+        + '<span class="wr-lbl">週次勝率<span class="wr-sub">Balance 28 ・ 毎週月曜更新</span></span>'
+        + '<span class="wr-runs">'+t.runs.toLocaleString()+' ラン</span>'
+        + '<span class="wr-arrow" aria-hidden="true">▼</span></button>';
+    } else if(headG && headG.finalV != null){
+      headBtn = '<button type="button" class="wr-toggle" aria-expanded="false" aria-label="'+t.jp+'の'+headG.bal+'の日別勝率を開く">'
+        + '<span class="wr-num">'+headG.finalV.toFixed(1)+'%</span>'
+        + '<span class="wr-lbl">勝率（'+headG.bal+' 最終日）<span class="wr-sub">Balance 28 はデータ不足のため旧バランスを表示</span></span>'
+        + '<span class="wr-arrow" aria-hidden="true">▼</span></button>';
+    } else {
+      headBtn = '<div class="wr-row"><span class="wr-lbl">Balance 28 では観測不足のため、勝率・ラン数はデータ不足</span></div>';
+    }
+    var headPanel = headG ? '<div class="wr-daily" hidden><div class="wd-head">'+headG.bal+' の日別勝率'+(has ? '' : '（全記録）')+'</div>'+trDailyList(headG)+'</div>' : '';
+    var pastHtml = pastGroups.length ? '<div class="tr-past"><div class="tr-past-lbl">過去バランス（最終日の勝率のみ表示 ・ タップで全記録）</div>'
+      + pastGroups.map(function(g){
+        return '<div class="bal-row"><button type="button" class="bal-toggle" aria-expanded="false" aria-label="'+t.jp+'の'+g.bal+'の日別勝率を開く">'
+          + '<span class="bal-name">'+g.bal+'</span>'
+          + '<span class="bal-final">最終 '+g.finalV.toFixed(1)+'%</span>'
+          + '<span class="wr-arrow" aria-hidden="true">▼</span></button>'
+          + '<div class="bal-panel" hidden><div class="wd-head">'+g.bal+' の日別勝率（全記録）</div>'+trDailyList(g)+'</div></div>';
+      }).join('') + '</div>' : '';
     return '<article class="tr-card">'
       + '<div class="tr-top">'+img+'<div class="tr-topmain">'
       + '<div class="tr-head"><span class="jp">'+t.jp+'</span><span class="en">'+t.en+'</span>'+(has ? '<span class="tiermark t-'+t.tier+'">'+t.tier+'</span>' : '<span class="tiermark t-none">データ不足</span>')+'</div>'
-      + (has
-        ? '<div class="wr-row"><span class="wr-num">'+t.winrate.toFixed(1)+'%</span><span class="wr-lbl">勝率</span><span class="wr-runs">'+t.runs.toLocaleString()+' ラン</span></div>'
-        : '<div class="wr-row"><span class="wr-lbl">Balance 28 では観測不足のため、勝率・ラン数はデータ不足</span></div>')
+      + headBtn
       + '</div></div>'
+      + headPanel
       + '<div class="tr-avail"><span class="tr-avail-lbl">使用可能地方</span>'+trainerAvailBadges(t)+'</div>'
       + (has ? '<div class="wr-bar"><div class="wr-fill" style="width:'+Math.min(100, t.winrate/30*100)+'%"></div></div>' : '')
       + '<div class="tr-meta"><span>'+(has ? 'Balance 27比 '+chg : '前回（Balance 27）の勝率 '+TR_B27[t.en].toFixed(1)+'%')+'</span></div>'
-      + '<div class="tr-chart"><div class="tc-lbl">勝率の推移（記録のある全ポイント）</div>'+trChartSVG(t)+trHistoryList(t)+'</div>'
+      + pastHtml
+      + '<div class="tr-chart"><div class="tc-lbl">勝率の推移（記録のある全ポイント）</div>'+trChartSVG(t)+'</div>'
       + '<p class="ability"><b>能力</b><br />'+linkifyText(t.ability)+'</p>'
       + '<div class="tr-rec"><div class="tr-rec-lbl">地方別オススメ編成</div>'
       + trainerRecRow('bansou','バンソウ', (recs[t.en]||{}).bansou || null)
@@ -2586,6 +2679,22 @@ function renderTrainers(){
 })();
 document.getElementById('trSort').addEventListener('change', renderTrainers);
 renderTrainers();
+/* 勝率の見出し／過去バランス行のタップで日別一覧を開閉する（再描画されても効くよう委譲で処理） */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.wr-toggle, .bal-toggle') : null;
+  if(!b) return;
+  var panel = null;
+  if(b.classList.contains('wr-toggle')){
+    var card = b.closest ? b.closest('.tr-card') : null;
+    panel = card ? card.querySelector('.wr-daily') : null;
+  } else {
+    panel = b.nextElementSibling;
+  }
+  if(!panel) return;
+  var open = panel.hidden;
+  panel.hidden = !open;
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
 
 /* ===== 編成ランブック =====
    序盤／中盤／最終盤の形・フレックス枠・警戒したい相手は、編成統計（採用率・10勝到達率）から
