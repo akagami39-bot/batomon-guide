@@ -1396,6 +1396,25 @@
       <h2 class="hist-sec">ペア・コア相性探索</h2>
       <p class="hist-lead">6体の完成形ではなく、<b>核になる組み合わせ（2体のペア／3体・4体のコア）</b>から探すための道具。編成統計から数えたものには<span class="rb-lab data">データ</span>、効果文の噛み合いから機械的に判定したものには<span class="rb-lab guide">シナジー（目安）</span>の印を付けた。<b>「シナジー（目安）」は実測の相性データではなく</b>、図鑑の効果文（状態の付与と反応・タイプ強化）から判定した編集版。</p>
       <div class="tl-panel">
+        <h3>絞り込み</h3>
+        <div class="tl-controls">
+          <span class="lbl">地方</span>
+          <div class="chips" role="group" aria-label="地方で絞り込み">
+            <button type="button" class="chip" data-pair-region="all" aria-pressed="true">すべて</button>
+            <button type="button" class="chip" data-pair-region="bansou" aria-pressed="false">バンソウ</button>
+            <button type="button" class="chip" data-pair-region="jinto" aria-pressed="false">ジント</button>
+          </div>
+        </div>
+        <div class="tl-controls">
+          <span class="lbl">タイプ</span>
+          <div class="chips" id="pairTypeChips" role="group" aria-label="タイプで絞り込み">
+            <button type="button" class="tfbtn tf-all" data-pair-type="all" aria-pressed="true">すべて</button>
+          </div>
+          <span class="tr-count" id="pairFilterStatus" role="status"></span>
+        </div>
+        <p class="tl-note">地方・タイプの絞り込みは、下の「よく使われるコア」と「相方を探す」の両方に効く。地方は、コア・候補の組み合わせなら<b>その地方の編成で使われたもの</b>、1体の候補なら<b>その地方に所属するバトモン</b>を出す。タイプは、ペア・コアなら<b>少なくとも1体がそのタイプ</b>のもの、1体の候補なら<b>そのバトモン自身がそのタイプ</b>のものを出す。</p>
+      </div>
+      <div class="tl-panel">
         <h3>よく使われるコア<span class="rb-lab data">データ</span></h3>
         <div class="tl-controls">
           <span class="lbl">組み合わせの大きさ</span>
@@ -1448,7 +1467,7 @@
     </div><!-- /toolbar-bar -->
     <div class="datanote">出典：batomon.com の統計表（<a href="https://batomon.com/batomon" target="_blank" rel="noopener">batomon.com/batomon</a>／<a href="https://batomon.com/trinkets" target="_blank" rel="noopener">batomon.com/trinkets</a>）、<b>Balance 28</b>、<b>2026年11月30日取得</b>。ランク戦の観測期間は2026年11月19日〜29日（バトモン編・トリンケット編とも観測日：11月29日）。<br /><b>ティアの基準：</b>ティアは batomon.com のメタページの記載どおり、<b>観測された勝率のパーセンタイル</b>で決まる（<b>S＝上位10%／A＝次20%／B＝中央40%／C＝次20%／D＝下位10%</b>）。ティアに入るには<b>100観測以上</b>が必要で、満たないものはティアに入れず、<b>「データ不足」</b>として別枠に表示した（勝率・観測数は公開されていない）。2026年11月30日取得時点の勝率の目安帯は、バトモン編：<b>S＝約29～56%／A＝約21～29%／B＝約15～21%／C＝約11～15%／D＝約7～11%</b>、トリンケット編：<b>S＝約29～64%／A＝約20～29%／B＝約15～19%／C＝約13～15%／D＝約5～13%</b>。<br /><b>前回ティアの併記・参照表示：</b>このページには前回バランス（<b>Balance 27</b>）の最終ティアも保持している。現行ティアが前回から変わったものは<b>「前回→現行」</b>（例：S→A）を併記し、現行がデータ不足でも前回ティアがあるものは<b>「前回」バッジ</b>（薄い色）で前回ティアを参照表示する（現行データではない）。図鑑・トリンケットのティアバッジも同じルール。<br /><b>バトモン編の注意：</b>勝率は batomon.com が公開している<b>全地方合算</b>の値で、地方別の勝率は公開されていないため、この表は図鑑データの<b>地方所属での振り分け</b>である。両地方に所属するバトモン（図鑑で「両方」および「両方（???タブ）」のもの）は、両方の表に載せた。<br /><b>トリンケット編の対象：</b>トリンケットタブに掲載済みの<b>89件</b>（イベント入手のみの一部トリンケットは含まない）。</div>
     <h2 class="hist-sec">バトモン編（地方別）</h2>
-    <p class="hist-lead">図鑑に掲載済みの144体のうち、タマゴ2体（ドラゴンエッグ・パープルエッグ）を除く142体を、地方所属でバンソウ／ジントに振り分けた単体ティア表。両地方所属の20体は両方に載るため、2表の合計は162件になる。ティア内は勝率の降順。各カードには、その地方での<b>順位（勝率順）</b>と、前回（Balance 27）からの<b>ティア変動（▲＝上昇／▼＝下降）</b>も併記し、前回ティアがなかったものには「前回なし」の印を付けた。データ不足でも前回ティアがあるものは「前回」バッジで前回ティアを参照表示する。</p>
+    <p class="hist-lead">図鑑に掲載済みの144体のうち、タマゴ2体（ドラゴンエッグ・パープルエッグ）を除く142体から、進化ラインのあるバトモンは<b>最終進化形だけ</b>を表示した129体を、地方所属でバンソウ／ジントに振り分けた単体ティア表（進化前の13体は載せていない）。両地方所属の17体は両方に載るため、2表の合計は146件になる。ティア内は勝率の降順。各カードには、その地方での<b>順位（勝率順）</b>と、前回（Balance 27）からの<b>ティア変動（▲＝上昇／▼＝下降）</b>も併記し、前回ティアがなかったものには「前回なし」の印を付けた。データ不足でも前回ティアがあるものは「前回」バッジで前回ティアを参照表示する。</p>
 
     <div class="filter-panel" aria-label="ティア表の絞り込み（ページ内）">
       <div class="fp-title">絞り込み</div>
@@ -3080,6 +3099,12 @@ function tierRegionsOf(d){
   if(d.cat==="jinto") return ["jinto"];
   return ["bansou","jinto"]; /* both + secret (両方・???タブ) は両地方所属 */
 }
+/* ティア表（バトモン編）は進化前のバトモンを表示しない：進化ラインを持つものは最終進化形だけを出す
+   （図鑑タブの進化ライン統合と同じ考え方。ラインに属さないバトモンはそのまま表示） */
+function tierIsFinalForm(d){
+  var chain = LINE_OF[d.en];
+  return !chain || chain[chain.length-1] === d.en;
+}
 var TIER_ORD = {"S":0,"A":1,"B":2,"C":3,"D":4};
 function tierCardMon(d, st, rankInfo){
   var img = d.img ? '<img src="'+d.img+'" alt="'+d.jp+'のドット絵" loading="lazy" />' : '<div class="noimg">画像なし</div>';
@@ -3112,13 +3137,13 @@ function renderTierMon(){
   var regions = [{key:"bansou", label:"バンソウ地方"},{key:"jinto", label:"ジント地方"}];
   /* 地方内の順位（勝率の降順。タイプ絞り込みには影響されないよう地方全体で数える） */
   var rankMap = {};
-  DATA.filter(function(d){ return !d.dexOnly && TIER_MON[d.en] && tierRegionsOf(d).indexOf(tierMonRegion)>-1; })
+  DATA.filter(function(d){ return !d.dexOnly && tierIsFinalForm(d) && TIER_MON[d.en] && tierRegionsOf(d).indexOf(tierMonRegion)>-1; })
     .sort(function(a,b){ return TIER_MON[b.en].wr - TIER_MON[a.en].wr; })
     .forEach(function(d, i, arr){ rankMap[d.en] = { rank: i+1, total: arr.length, label: tierMonRegion==="bansou" ? "バンソウ" : "ジント" }; });
   var html = "";
   regions.forEach(function(r){
     if(r.key !== tierMonRegion) return;
-    var inRegion = DATA.filter(function(d){ return !d.dexOnly && tierRegionsOf(d).indexOf(r.key)>-1 && (tierMonType==="all" || (d.st && d.st.ty.indexOf(tierMonType)>-1)); });
+    var inRegion = DATA.filter(function(d){ return !d.dexOnly && tierIsFinalForm(d) && tierRegionsOf(d).indexOf(r.key)>-1 && (tierMonType==="all" || (d.st && d.st.ty.indexOf(tierMonType)>-1)); });
     html += '<h3 class="region-sec rs-'+r.key+'"><span class="rdot" aria-hidden="true"></span>'+r.label+'<span class="cnt">'+inRegion.length+'体</span></h3>';
     if(!inRegion.length) html += '<p class="empty show">そのタイプのバトモンは、この地方にはいない。</p>';
     tiers.forEach(function(t){
@@ -3151,7 +3176,7 @@ function setTierMonRegion(key){
 (function(){
   document.querySelectorAll('#tierRegionChips .fcnt, #tierRegionChipsPg .fcnt').forEach(function(s){
     var key = s.getAttribute('data-tmcnt');
-    s.textContent = DATA.filter(function(d){ return !d.dexOnly && tierRegionsOf(d).indexOf(key)>-1; }).length + '体';
+    s.textContent = DATA.filter(function(d){ return !d.dexOnly && tierIsFinalForm(d) && tierRegionsOf(d).indexOf(key)>-1; }).length + '体';
   });
   document.querySelectorAll('#tierRegionChips .chip, #tierRegionChipsPg .chip').forEach(function(b){
     b.addEventListener('click', function(){ setTierMonRegion(b.getAttribute('data-tmregion')); });
@@ -7056,6 +7081,28 @@ function pairCombos(pool, n){
   return out;
 }
 var pairCoreSize = 2;
+/* 地方・タイプ絞り込み（相性探索タブ共通：「よく使われるコア」と「相方を探す」の両方に効く）。
+   地方：組み合わせは「その地方の編成で使われたか」、1体の候補は「その地方に所属するか」で判定。
+   タイプ：組み合わせは「少なくとも1体がそのタイプ」、1体の候補は「そのバトモン自身のタイプ」で判定。 */
+var pairRegion = "all";
+var pairType = "all";
+function pairFilterActive(){ return pairRegion !== "all" || pairType !== "all"; }
+function pairMonRegionOk(d){ return pairRegion === "all" || (d && tierRegionsOf(d).indexOf(pairRegion) > -1); }
+function pairMonTypeOk(d){ return pairType === "all" || (d && d.st && d.st.ty.indexOf(pairType) > -1); }
+function pairComboRegionOk(regions){ return pairRegion === "all" || !!regions[pairRegion]; }
+function pairComboTypeOk(ens){ return pairType === "all" || ens.some(function(en){ return pairMonTypeOk(byEn[en]); }); }
+function pairUpdateFilterStatus(){
+  var st = document.getElementById('pairFilterStatus');
+  if(!st) return;
+  st.textContent = pairFilterActive()
+    ? '地方：' + (pairRegion === 'bansou' ? 'バンソウ' : pairRegion === 'jinto' ? 'ジント' : 'すべて') + '／タイプ：' + (pairType === 'all' ? 'すべて' : pairType) + ' で絞り込み中'
+    : '';
+}
+function pairApplyFilters(){
+  pairUpdateFilterStatus();
+  pairRenderCores();
+  pairRender();
+}
 var PAIR_CORE_NOTES = {
   2: '編成タブの全18編成（Balance 28）で、コア3体同士の組み合わせが何編成で使われたかを数えたもの。煩雑にならないよう<b>上位12組だけ</b>を表示する（全組み合わせ表にはしていない）。',
   3: '編成タブの全18編成（Balance 28）の<b>代表6体</b>から、3体の組み合わせが何編成で一緒に使われたかを数えたもの。使われた編成が多い順に<b>上位12組だけ</b>を表示する。',
@@ -7075,6 +7122,7 @@ function pairCoreListN(n){
     });
   });
   return Object.keys(map).map(function(k){ return map[k]; })
+    .filter(function(p){ return pairComboRegionOk(p.regions) && pairComboTypeOk(p.ens); })
     .sort(function(a, b){ return b.count - a.count || b.best - a.best; }).slice(0, 12);
 }
 function pairRenderCores(){
@@ -7082,7 +7130,12 @@ function pairRenderCores(){
   if(!host) return;
   var note = document.getElementById('pairCoreNote');
   if(note) note.innerHTML = PAIR_CORE_NOTES[pairCoreSize];
-  host.innerHTML = pairCoreListN(pairCoreSize).map(function(p){
+  var coreList = pairCoreListN(pairCoreSize);
+  if(!coreList.length){
+    host.innerHTML = '<p class="tl-note">選んだ地方・タイプの条件に合う組み合わせは、編成統計（全18編成）にはない。</p>';
+    return;
+  }
+  host.innerHTML = coreList.map(function(p){
     var regs = Object.keys(p.regions).map(function(r){ return r === 'bansou' ? 'バンソウ' : 'ジント'; }).join('・');
     var mons = p.ens.map(function(en){ return pairMonChip(byEn[en]); }).join('<span class="pair-plus">＋</span>');
     var meta = pairCoreSize === 2
@@ -7102,17 +7155,21 @@ function pairExtend(baseEns, add){
     pairCombos(rest, add).forEach(function(extra){
       var sorted = extra.slice().sort();
       var key = sorted.join('|');
-      if(!map[key]) map[key] = { ens: sorted, count: 0, best: 0 };
+      if(!map[key]) map[key] = { ens: sorted, count: 0, best: 0, regions: {} };
       map[key].count++;
       if(c.finish > map[key].best) map[key].best = c.finish;
+      map[key].regions[COMP_REGION[c.name_en]] = true;
     });
   });
   return Object.keys(map).map(function(k){ return map[k]; })
+    .filter(function(p){ return pairComboRegionOk(p.regions) && pairComboTypeOk(p.ens); })
     .sort(function(a, b){ return b.count - a.count || b.best - a.best; }).slice(0, 8);
 }
 function pairExtendHtml(baseEns, add){
   var list = pairExtend(baseEns, add);
-  if(!list.length) return '<p class="tl-note">編成タブの統計（全18編成）には、この組み合わせを含む編成がない。</p>';
+  if(!list.length) return '<p class="tl-note">' + (pairFilterActive()
+    ? '選んだ地方・タイプの条件に合う候補は、編成統計（全18編成）にはない。'
+    : '編成タブの統計（全18編成）には、この組み合わせを含む編成がない。') + '</p>';
   return '<div class="pair-grid">' + list.map(function(p){
     var mons = p.ens.map(function(en){ return pairMonChip(byEn[en]); }).join('<span class="pair-plus">＋</span>');
     return '<div class="pair-card"><div class="pair-mons">' + mons + '</div>'
@@ -7127,6 +7184,7 @@ function pairSynergy(d){
   var out = [];
   DATA.forEach(function(o){
     if(o.en === d.en || o.dexOnly) return;
+    if(!pairMonRegionOk(o) || !pairMonTypeOk(o)) return;
     var reasons = [];
     PAIR_STATUS.forEach(function(s){
       if(fxHasHeader(d, s) && pairStatusReact(o, s)) reasons.push(d.jp + 'の' + s + 'に反応');
@@ -7158,6 +7216,7 @@ function pairCooccur(en){
     });
   });
   return Object.keys(co).map(function(k){ return { en: k, count: co[k].count, avg: co[k].pres / co[k].count }; })
+    .filter(function(p){ var d = byEn[p.en]; return pairMonRegionOk(d) && pairMonTypeOk(d); })
     .sort(function(a, b){ return b.count - a.count || b.avg - a.avg; }).slice(0, 8);
 }
 function pairRender(){
@@ -7178,7 +7237,9 @@ function pairRender(){
           return '<div class="pair-card"><div class="pair-mons">' + pairMonChip(byEn[p.en]) + '</div>'
             + '<div class="pair-meta"><b>' + p.count + '編成</b>で一緒に採用／その編成での平均採用率 <b>' + p.avg.toFixed(0) + '%</b></div></div>';
         }).join('') + '</div>'
-      : '<p class="tl-note">編成タブの統計（全18編成）には、このバトモンが入った編成がない。</p>';
+      : '<p class="tl-note">' + (pairFilterActive()
+          ? '選んだ地方・タイプの条件に合う相方は、編成統計（全18編成）にはない。'
+          : '編成タブの統計（全18編成）には、このバトモンが入った編成がない。') + '</p>';
     html += '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">一緒に使われる相方（2体）<span class="rb-lab data">データ</span></div>' + dataHtml + '</div>'
       + '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">3体のコア候補<span class="rb-lab data">データ</span></div>' + pairExtendHtml(base, 2) + '</div>'
       + '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">4体のコア候補<span class="rb-lab data">データ</span></div>' + pairExtendHtml(base, 3) + '</div>';
@@ -7219,6 +7280,39 @@ function pairRender(){
       pairRenderCores();
     });
   });
+  /* 地方・タイプ絞り込みの配線（タイプチップはティア表と同じ色・並びで生成） */
+  document.querySelectorAll('[data-pair-region]').forEach(function(b){
+    b.addEventListener('click', function(){
+      pairRegion = b.getAttribute('data-pair-region');
+      document.querySelectorAll('[data-pair-region]').forEach(function(x){
+        x.setAttribute('aria-pressed', x.getAttribute('data-pair-region') === pairRegion ? 'true' : 'false');
+      });
+      pairApplyFilters();
+    });
+  });
+  var ptBox = document.getElementById('pairTypeChips');
+  if(ptBox){
+    TYPE_ORDER.forEach(function(t){
+      var present = DATA.some(function(d){ return !d.dexOnly && d.st && d.st.ty.indexOf(t) > -1; });
+      if(!present) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tfbtn tt-' + (TYPE_CLS[t] || 'neutral');
+      b.setAttribute('data-pair-type', t);
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = t;
+      ptBox.appendChild(b);
+    });
+    ptBox.querySelectorAll('.tfbtn').forEach(function(b){
+      b.addEventListener('click', function(){
+        pairType = b.getAttribute('data-pair-type');
+        ptBox.querySelectorAll('.tfbtn').forEach(function(x){
+          x.setAttribute('aria-pressed', x.getAttribute('data-pair-type') === pairType ? 'true' : 'false');
+        });
+        pairApplyFilters();
+      });
+    });
+  }
   pairRenderCores();
   pairRender();
 })();
