@@ -415,6 +415,7 @@
   .caution{background:var(--card);border:2px dashed var(--line2);border-radius:10px;padding:.7rem .95rem;font-size:.84rem;font-weight:700;margin-top:.8rem;}
   .caution b{color:var(--accent);}
   /* ===== 序盤・中盤タブ：フェーズ別ペアランキング ===== */
+  #phaseRegionChips{margin-bottom:.5rem;}
   .ph-list{display:flex;flex-direction:column;gap:.45rem;margin-top:.8rem;}
   .ph-row{background:var(--card);border:2px solid var(--line2);border-radius:8px;box-shadow:var(--shadow);padding:.5rem .75rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
   .ph-rank{font-family:"DotGothic16",sans-serif;font-size:1.15rem;min-width:1.9rem;text-align:center;color:var(--ink2);flex:none;}
@@ -1540,13 +1541,18 @@
 <div class="tabpage" id="page-phase" role="tabpanel" aria-labelledby="tabbtn-phase" hidden>
   <div class="pagewrap">
     <p class="hist-lead" style="margin-top:1.2rem;">その日目にそのペアが盤面にいたチームのバトル勝率を、フェーズ内の日別データで合算したランキングです。観測数300以上のペアのみ、勝率順に15件まで表示しています。</p>
+    <div class="chips" id="phaseRegionChips" role="group" aria-label="地方で切り替え">
+      <button type="button" class="chip" data-region="all" aria-pressed="true">両地方</button>
+      <button type="button" class="chip" data-region="starter" aria-pressed="false">バンソウ</button>
+      <button type="button" class="chip" data-region="oshima" aria-pressed="false">ジント</button>
+    </div>
     <div class="chips" id="phaseChips" role="group" aria-label="フェーズで切り替え">
       <button type="button" class="chip" data-phase="early" aria-pressed="true">序盤（1〜4日目）</button>
       <button type="button" class="chip" data-phase="mid" aria-pressed="false">中盤（5〜8日目）</button>
       <button type="button" class="chip" data-phase="late" aria-pressed="false">終盤（9〜12日目）</button>
     </div>
     <div class="ph-list" id="phaseList"></div>
-    <div class="datanote">データ出典：BatoForge（集計期間 2026年11月13日〜16日、両地方合算）。この勝率はBatoForge独自の日次集計で、図鑑・ティア表の勝率（batomon.com集計）とは別の指標です。</div>
+    <div class="datanote">データ出典：BatoForge（<span id="phasePeriod">集計期間 2026年11月13日〜16日、両地方合算</span>）。この勝率はBatoForge独自の日次集計で、図鑑・ティア表の勝率（batomon.com集計）とは別の指標です。</div>
   </div>
 </div>
 
@@ -2430,64 +2436,179 @@ document.querySelectorAll('.tabbtn').forEach(function(b){
   b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
 });
 
-/* ===== 序盤・中盤タブ：フェーズ別ペア勝率ランキング（出典：BatoForge、2026-11-13〜16集計） ===== */
+/* ===== 序盤・中盤タブ：フェーズ別ペア勝率ランキング（出典：BatoForge。両地方=2026-11-13〜16集計、バンソウ／ジント=2026-11-13〜14集計） ===== */
 var PHASE_PAIRS = {
-  "early": [
-    {"a":"Furnadon","b":"Lamplet","aj":"カマドン","bj":"ホタンプ","rate":81.4,"n":313},
-    {"a":"Furnadon","b":"Swoonet","aj":"カマドン","bj":"ウトリスワン","rate":81.3,"n":348},
-    {"a":"Magmite","b":"Sunsage","aj":"マグガニ","bj":"エンセン","rate":77.8,"n":1635},
-    {"a":"Bunchop","b":"Leafleap","aj":"チョプサギ","bj":"トビッパ","rate":75.0,"n":1887},
-    {"a":"Noxnimbus","b":"Puffloon","aj":"ドクウンダ","bj":"ドクフグ","rate":72.8,"n":742},
-    {"a":"Bonshell","b":"Scorubble","aj":"ボンサイガメ","bj":"ガレサソ","rate":72.0,"n":581},
-    {"a":"Noxnimbus","b":"Spinarai","aj":"ドクウンダ","bj":"クモブシ","rate":71.2,"n":1359},
-    {"a":"Cinnabark","b":"Scorubble","aj":"シンシャコマ","bj":"ガレサソ","rate":70.8,"n":7354},
-    {"a":"Magmite","b":"Venopuff","aj":"マグガニ","bj":"ドクウサ","rate":70.6,"n":1273},
-    {"a":"Bonshell","b":"Swoonet","aj":"ボンサイガメ","bj":"ウトリスワン","rate":69.3,"n":1784},
-    {"a":"Furnadon","b":"Rubbin","aj":"カマドン","bj":"ゴミバケ","rate":69.0,"n":5483},
-    {"a":"Cinnabark","b":"Toximoth","aj":"シンシャコマ","bj":"ドクガ","rate":67.2,"n":2198},
-    {"a":"Noxnimbus","b":"Venopuff","aj":"ドクウンダ","bj":"ドクウサ","rate":66.4,"n":1319},
-    {"a":"Magmite","b":"Scorchimp","aj":"マグガニ","bj":"ヒザル","rate":66.2,"n":13503},
-    {"a":"Scorubble","b":"Shellter","aj":"ガレサソ","bj":"イワマイ","rate":66.1,"n":3546}
-  ],
-  "mid": [
-    {"a":"Furnadon","b":"Lamplet","aj":"カマドン","bj":"ホタンプ","rate":73.3,"n":2013},
-    {"a":"Furnadon","b":"Steamscuttle","aj":"カマドン","bj":"ジョウキガニ","rate":72.9,"n":3697},
-    {"a":"Magmite","b":"Sunsage","aj":"マグガニ","bj":"エンセン","rate":71.9,"n":14254},
-    {"a":"Bambudo","b":"Formiqueen","aj":"タケブドウ","bj":"アリジョウ","rate":69.9,"n":1082},
-    {"a":"Furnadon","b":"Swoonet","aj":"カマドン","bj":"ウトリスワン","rate":68.9,"n":1659},
-    {"a":"Magmalith","b":"Sunsage","aj":"エンレイチュウ","bj":"エンセン","rate":68.2,"n":2519},
-    {"a":"Lignite","b":"Sunsage","aj":"ヒジシ","bj":"エンセン","rate":67.1,"n":423},
-    {"a":"Furnadon","b":"Rubbin","aj":"カマドン","bj":"ゴミバケ","rate":67.0,"n":18150},
-    {"a":"Pyrokami","b":"Steamscuttle","aj":"カエンロウ","bj":"ジョウキガニ","rate":66.8,"n":2226},
-    {"a":"Bonshell","b":"Opalion","aj":"ボンサイガメ","bj":"オパジシ","rate":66.6,"n":626},
-    {"a":"Furnadon","b":"Pawsperity","aj":"カマドン","bj":"マネキパンチ","rate":65.8,"n":1025},
-    {"a":"Ratacomb","b":"Shikitsune","aj":"カタコネズ","bj":"シキツネ","rate":65.6,"n":4851},
-    {"a":"Noxnimbus","b":"Puffloon","aj":"ドクウンダ","bj":"ドクフグ","rate":64.9,"n":6234},
-    {"a":"Kindlepot","b":"Lamplet","aj":"スミツボ","bj":"ホタンプ","rate":64.9,"n":419},
-    {"a":"Spinarai","b":"Venopuff","aj":"クモブシ","bj":"ドクウサ","rate":63.1,"n":16570}
-  ],
-  "late": [
-    {"a":"Bambudo","b":"Boomagon","aj":"タケブドウ","bj":"ドンリュウ","rate":72.8,"n":1187},
-    {"a":"Bambudo","b":"Formiqueen","aj":"タケブドウ","bj":"アリジョウ","rate":70.0,"n":1438},
-    {"a":"Puffloon","b":"Thorntail","aj":"ドクフグ","bj":"イバラネコ","rate":66.5,"n":811},
-    {"a":"Petrirex","b":"Shikitsune","aj":"ホネリュウ","bj":"シキツネ","rate":66.0,"n":19827},
-    {"a":"Lignite","b":"Magmalith","aj":"ヒジシ","bj":"エンレイチュウ","rate":65.7,"n":3002},
-    {"a":"Aristobat","b":"Thorntail","aj":"レイバット","bj":"イバラネコ","rate":65.6,"n":2271},
-    {"a":"Dracana","b":"Saberhorn","aj":"マリュウ","bj":"ケンカクリュウ","rate":65.1,"n":1151},
-    {"a":"Boomagon","b":"Saberhorn","aj":"ドンリュウ","bj":"ケンカクリュウ","rate":64.8,"n":895},
-    {"a":"Ratacomb","b":"Shikitsune","aj":"カタコネズ","bj":"シキツネ","rate":64.4,"n":2784},
-    {"a":"Aristobat","b":"Puffloon","aj":"レイバット","bj":"ドクフグ","rate":64.1,"n":3345},
-    {"a":"Ratacomb","b":"Rattleghast","aj":"カタコネズ","bj":"ユウダ","rate":63.8,"n":503},
-    {"a":"Gemwing","b":"Sproach","aj":"タマバネ","bj":"クサブリ","rate":63.5,"n":2750},
-    {"a":"Puffloon","b":"Venopuff","aj":"ドクフグ","bj":"ドクウサ","rate":61.9,"n":1477},
-    {"a":"Magmalith","b":"Sunsage","aj":"エンレイチュウ","bj":"エンセン","rate":61.7,"n":6333},
-    {"a":"Humbolt","b":"Ironcore","aj":"ライハチ","bj":"テッカク","rate":61.4,"n":3286}
-  ]
+  "all": {
+    "early": [
+      {"a":"Furnadon","b":"Lamplet","aj":"カマドン","bj":"ホタンプ","rate":81.4,"n":313},
+      {"a":"Furnadon","b":"Swoonet","aj":"カマドン","bj":"ウトリスワン","rate":81.3,"n":348},
+      {"a":"Magmite","b":"Sunsage","aj":"マグガニ","bj":"エンセン","rate":77.8,"n":1635},
+      {"a":"Bunchop","b":"Leafleap","aj":"チョプサギ","bj":"トビッパ","rate":75.0,"n":1887},
+      {"a":"Noxnimbus","b":"Puffloon","aj":"ドクウンダ","bj":"ドクフグ","rate":72.8,"n":742},
+      {"a":"Bonshell","b":"Scorubble","aj":"ボンサイガメ","bj":"ガレサソ","rate":72.0,"n":581},
+      {"a":"Noxnimbus","b":"Spinarai","aj":"ドクウンダ","bj":"クモブシ","rate":71.2,"n":1359},
+      {"a":"Cinnabark","b":"Scorubble","aj":"シンシャコマ","bj":"ガレサソ","rate":70.8,"n":7354},
+      {"a":"Magmite","b":"Venopuff","aj":"マグガニ","bj":"ドクウサ","rate":70.6,"n":1273},
+      {"a":"Bonshell","b":"Swoonet","aj":"ボンサイガメ","bj":"ウトリスワン","rate":69.3,"n":1784},
+      {"a":"Furnadon","b":"Rubbin","aj":"カマドン","bj":"ゴミバケ","rate":69.0,"n":5483},
+      {"a":"Cinnabark","b":"Toximoth","aj":"シンシャコマ","bj":"ドクガ","rate":67.2,"n":2198},
+      {"a":"Noxnimbus","b":"Venopuff","aj":"ドクウンダ","bj":"ドクウサ","rate":66.4,"n":1319},
+      {"a":"Magmite","b":"Scorchimp","aj":"マグガニ","bj":"ヒザル","rate":66.2,"n":13503},
+      {"a":"Scorubble","b":"Shellter","aj":"ガレサソ","bj":"イワマイ","rate":66.1,"n":3546}
+    ],
+    "mid": [
+      {"a":"Furnadon","b":"Lamplet","aj":"カマドン","bj":"ホタンプ","rate":73.3,"n":2013},
+      {"a":"Furnadon","b":"Steamscuttle","aj":"カマドン","bj":"ジョウキガニ","rate":72.9,"n":3697},
+      {"a":"Magmite","b":"Sunsage","aj":"マグガニ","bj":"エンセン","rate":71.9,"n":14254},
+      {"a":"Bambudo","b":"Formiqueen","aj":"タケブドウ","bj":"アリジョウ","rate":69.9,"n":1082},
+      {"a":"Furnadon","b":"Swoonet","aj":"カマドン","bj":"ウトリスワン","rate":68.9,"n":1659},
+      {"a":"Magmalith","b":"Sunsage","aj":"エンレイチュウ","bj":"エンセン","rate":68.2,"n":2519},
+      {"a":"Lignite","b":"Sunsage","aj":"ヒジシ","bj":"エンセン","rate":67.1,"n":423},
+      {"a":"Furnadon","b":"Rubbin","aj":"カマドン","bj":"ゴミバケ","rate":67.0,"n":18150},
+      {"a":"Pyrokami","b":"Steamscuttle","aj":"カエンロウ","bj":"ジョウキガニ","rate":66.8,"n":2226},
+      {"a":"Bonshell","b":"Opalion","aj":"ボンサイガメ","bj":"オパジシ","rate":66.6,"n":626},
+      {"a":"Furnadon","b":"Pawsperity","aj":"カマドン","bj":"マネキパンチ","rate":65.8,"n":1025},
+      {"a":"Ratacomb","b":"Shikitsune","aj":"カタコネズ","bj":"シキツネ","rate":65.6,"n":4851},
+      {"a":"Noxnimbus","b":"Puffloon","aj":"ドクウンダ","bj":"ドクフグ","rate":64.9,"n":6234},
+      {"a":"Kindlepot","b":"Lamplet","aj":"スミツボ","bj":"ホタンプ","rate":64.9,"n":419},
+      {"a":"Spinarai","b":"Venopuff","aj":"クモブシ","bj":"ドクウサ","rate":63.1,"n":16570}
+    ],
+    "late": [
+      {"a":"Bambudo","b":"Boomagon","aj":"タケブドウ","bj":"ドンリュウ","rate":72.8,"n":1187},
+      {"a":"Bambudo","b":"Formiqueen","aj":"タケブドウ","bj":"アリジョウ","rate":70.0,"n":1438},
+      {"a":"Puffloon","b":"Thorntail","aj":"ドクフグ","bj":"イバラネコ","rate":66.5,"n":811},
+      {"a":"Petrirex","b":"Shikitsune","aj":"ホネリュウ","bj":"シキツネ","rate":66.0,"n":19827},
+      {"a":"Lignite","b":"Magmalith","aj":"ヒジシ","bj":"エンレイチュウ","rate":65.7,"n":3002},
+      {"a":"Aristobat","b":"Thorntail","aj":"レイバット","bj":"イバラネコ","rate":65.6,"n":2271},
+      {"a":"Dracana","b":"Saberhorn","aj":"マリュウ","bj":"ケンカクリュウ","rate":65.1,"n":1151},
+      {"a":"Boomagon","b":"Saberhorn","aj":"ドンリュウ","bj":"ケンカクリュウ","rate":64.8,"n":895},
+      {"a":"Ratacomb","b":"Shikitsune","aj":"カタコネズ","bj":"シキツネ","rate":64.4,"n":2784},
+      {"a":"Aristobat","b":"Puffloon","aj":"レイバット","bj":"ドクフグ","rate":64.1,"n":3345},
+      {"a":"Ratacomb","b":"Rattleghast","aj":"カタコネズ","bj":"ユウダ","rate":63.8,"n":503},
+      {"a":"Gemwing","b":"Sproach","aj":"タマバネ","bj":"クサブリ","rate":63.5,"n":2750},
+      {"a":"Puffloon","b":"Venopuff","aj":"ドクフグ","bj":"ドクウサ","rate":61.9,"n":1477},
+      {"a":"Magmalith","b":"Sunsage","aj":"エンレイチュウ","bj":"エンセン","rate":61.7,"n":6333},
+      {"a":"Humbolt","b":"Ironcore","aj":"ライハチ","bj":"テッカク","rate":61.4,"n":3286}
+    ]
+  },
+  "starter": {
+    "early": [
+      {"a":"Magmite","b":"Sunsage","aj":"マグガニ","bj":"エンセン","rate":77.5,"n":1607},
+      {"a":"Noxnimbus","b":"Puffloon","aj":"ドクウンダ","bj":"ドクフグ","rate":72.5,"n":706},
+      {"a":"Noxnimbus","b":"Spinarai","aj":"ドクウンダ","bj":"クモブシ","rate":71.0,"n":1330},
+      {"a":"Magmite","b":"Pyronade","aj":"マグガニ","bj":"カエンダン","rate":69.5,"n":387},
+      {"a":"Magmite","b":"Venopuff","aj":"マグガニ","bj":"ドクウサ","rate":69.4,"n":1237},
+      {"a":"Cinderfly","b":"Magmite","aj":"ヒチョウ","bj":"マグガニ","rate":69.0,"n":323},
+      {"a":"Noxnimbus","b":"Venopuff","aj":"ドクウンダ","bj":"ドクウサ","rate":66.9,"n":1294},
+      {"a":"Mosslug","b":"Venopuff","aj":"コケナメ","bj":"ドクウサ","rate":66.5,"n":977},
+      {"a":"Magmite","b":"Scorchimp","aj":"マグガニ","bj":"ヒザル","rate":66.0,"n":13350},
+      {"a":"Velocect","b":"Venopuff","aj":"ハヤトンボ","bj":"ドクウサ","rate":65.9,"n":738},
+      {"a":"Stingarde","b":"Venopuff","aj":"ハチナイト","bj":"ドクウサ","rate":65.8,"n":828},
+      {"a":"Electranade","b":"Velocect","aj":"ライダン","bj":"ハヤトンボ","rate":64.0,"n":1109},
+      {"a":"Spinarai","b":"Venopuff","aj":"クモブシ","bj":"ドクウサ","rate":63.7,"n":18072},
+      {"a":"Dribblet","b":"Venopuff","aj":"シズクン","bj":"ドクウサ","rate":63.6,"n":794},
+      {"a":"Bumblebolt","b":"Velocect","aj":"デンバチ","bj":"ハヤトンボ","rate":61.7,"n":11383}
+    ],
+    "mid": [
+      {"a":"Magmite","b":"Sunsage","aj":"マグガニ","bj":"エンセン","rate":72.4,"n":14001},
+      {"a":"Bambudo","b":"Formiqueen","aj":"タケブドウ","bj":"アリジョウ","rate":70.4,"n":1082},
+      {"a":"Magmalith","b":"Sunsage","aj":"エンレイチュウ","bj":"エンセン","rate":66.7,"n":2461},
+      {"a":"Noxnimbus","b":"Puffloon","aj":"ドクウンダ","bj":"ドクフグ","rate":65.8,"n":5944},
+      {"a":"Emperooze","b":"Plunderbird","aj":"スライオウ","bj":"ゾクチョウ","rate":64.0,"n":425},
+      {"a":"Aristobat","b":"Thorntail","aj":"レイバット","bj":"イバラネコ","rate":63.7,"n":1386},
+      {"a":"Spinarai","b":"Venopuff","aj":"クモブシ","bj":"ドクウサ","rate":63.0,"n":16844},
+      {"a":"Emperooze","b":"Mosslug","aj":"スライオウ","bj":"コケナメ","rate":62.5,"n":472},
+      {"a":"Aster","b":"Emperooze","aj":"スイシ","bj":"スライオウ","rate":62.5,"n":962},
+      {"a":"Puffloon","b":"Spinarai","aj":"ドクフグ","bj":"クモブシ","rate":62.4,"n":7696},
+      {"a":"Lignite","b":"Sunsage","aj":"ヒジシ","bj":"エンセン","rate":61.4,"n":466},
+      {"a":"Aegistruct","b":"Stalagrove","aj":"イワタテ","bj":"コケゴーレム","rate":61.1,"n":596},
+      {"a":"Noxnimbus","b":"Venopuff","aj":"ドクウンダ","bj":"ドクウサ","rate":60.1,"n":1335},
+      {"a":"Bambudo","b":"Boomagon","aj":"タケブドウ","bj":"ドンリュウ","rate":59.1,"n":2140},
+      {"a":"Formiqueen","b":"Guardiant","aj":"アリジョウ","bj":"ガードアリ","rate":58.8,"n":325}
+    ],
+    "late": [
+      {"a":"Bambudo","b":"Formiqueen","aj":"タケブドウ","bj":"アリジョウ","rate":71.7,"n":1424},
+      {"a":"Bambudo","b":"Boomagon","aj":"タケブドウ","bj":"ドンリュウ","rate":71.2,"n":1639},
+      {"a":"Bambudo","b":"Dryadell","aj":"タケブドウ","bj":"ハナセイ","rate":70.9,"n":619},
+      {"a":"Aristobat","b":"Noxalith","aj":"レイバット","bj":"ドクレイチュウ","rate":70.4,"n":341},
+      {"a":"Puffloon","b":"Thorntail","aj":"ドクフグ","bj":"イバラネコ","rate":70.0,"n":867},
+      {"a":"Aristobat","b":"Thorntail","aj":"レイバット","bj":"イバラネコ","rate":65.7,"n":2349},
+      {"a":"Formiqueen","b":"Velocect","aj":"アリジョウ","bj":"ハヤトンボ","rate":65.6,"n":427},
+      {"a":"Lignite","b":"Magmalith","aj":"ヒジシ","bj":"エンレイチュウ","rate":65.2,"n":2767},
+      {"a":"Aristobat","b":"Puffloon","aj":"レイバット","bj":"ドクフグ","rate":63.4,"n":3407},
+      {"a":"Cicadence","b":"Velocect","aj":"コトゼミ","bj":"ハヤトンボ","rate":63.4,"n":314},
+      {"a":"Puffloon","b":"Venopuff","aj":"ドクフグ","bj":"ドクウサ","rate":63.1,"n":1335},
+      {"a":"Berroon","b":"Craghorn","aj":"ミタヌキ","bj":"イワヤギ","rate":62.1,"n":3032},
+      {"a":"Magmalith","b":"Sunsage","aj":"エンレイチュウ","bj":"エンセン","rate":61.8,"n":5703},
+      {"a":"Boomagon","b":"Plunderbird","aj":"ドンリュウ","bj":"ゾクチョウ","rate":61.2,"n":709},
+      {"a":"Emperooze","b":"Plunderbird","aj":"スライオウ","bj":"ゾクチョウ","rate":61.2,"n":335}
+    ]
+  },
+  "oshima": {
+    "early": [
+      {"a":"Furnadon","b":"Lamplet","aj":"カマドン","bj":"ホタンプ","rate":81.6,"n":315},
+      {"a":"Furnadon","b":"Swoonet","aj":"カマドン","bj":"ウトリスワン","rate":81.4,"n":349},
+      {"a":"Bunchop","b":"Leafleap","aj":"チョプサギ","bj":"トビッパ","rate":75.2,"n":1870},
+      {"a":"Bonshell","b":"Shellter","aj":"ボンサイガメ","bj":"イワマイ","rate":74.3,"n":464},
+      {"a":"Bunchop","b":"Scorubble","aj":"チョプサギ","bj":"ガレサソ","rate":72.5,"n":767},
+      {"a":"Bonshell","b":"Scorubble","aj":"ボンサイガメ","bj":"ガレサソ","rate":72.4,"n":573},
+      {"a":"Cinnabark","b":"Scorubble","aj":"シンシャコマ","bj":"ガレサソ","rate":70.8,"n":7298},
+      {"a":"Bunchop","b":"Swoonet","aj":"チョプサギ","bj":"ウトリスワン","rate":70.5,"n":1016},
+      {"a":"Bunchop","b":"Shellter","aj":"チョプサギ","bj":"イワマイ","rate":70.3,"n":1036},
+      {"a":"Bonshell","b":"Swoonet","aj":"ボンサイガメ","bj":"ウトリスワン","rate":69.2,"n":1783},
+      {"a":"Furnadon","b":"Rubbin","aj":"カマドン","bj":"ゴミバケ","rate":69.1,"n":5464},
+      {"a":"Leafleap","b":"Shellter","aj":"トビッパ","bj":"イワマイ","rate":68.1,"n":1699},
+      {"a":"Cinnabark","b":"Toximoth","aj":"シンシャコマ","bj":"ドクガ","rate":68.0,"n":2235},
+      {"a":"Leafleap","b":"Scorubble","aj":"トビッパ","bj":"ガレサソ","rate":68.0,"n":1143},
+      {"a":"Beetbud","b":"Bunchop","aj":"チビーツ","bj":"チョプサギ","rate":67.8,"n":1128}
+    ],
+    "mid": [
+      {"a":"Furnadon","b":"Lamplet","aj":"カマドン","bj":"ホタンプ","rate":73.6,"n":1997},
+      {"a":"Furnadon","b":"Steamscuttle","aj":"カマドン","bj":"ジョウキガニ","rate":71.4,"n":3223},
+      {"a":"Furnadon","b":"Pyrokami","aj":"カマドン","bj":"カエンロウ","rate":69.7,"n":376},
+      {"a":"Furnadon","b":"Swoonet","aj":"カマドン","bj":"ウトリスワン","rate":69.7,"n":1258},
+      {"a":"Furnadon","b":"Rubbin","aj":"カマドン","bj":"ゴミバケ","rate":67.4,"n":17686},
+      {"a":"Pyrokami","b":"Steamscuttle","aj":"カエンロウ","bj":"ジョウキガニ","rate":66.1,"n":2275},
+      {"a":"Furnadon","b":"Pawsperity","aj":"カマドン","bj":"マネキパンチ","rate":65.4,"n":1037},
+      {"a":"Kindlepot","b":"Lamplet","aj":"スミツボ","bj":"ホタンプ","rate":65.3,"n":403},
+      {"a":"Ratacomb","b":"Shikitsune","aj":"カタコネズ","bj":"シキツネ","rate":63.9,"n":4533},
+      {"a":"Bonshell","b":"Opalion","aj":"ボンサイガメ","bj":"オパジシ","rate":62.9,"n":582},
+      {"a":"Beetdown","b":"Sarudo","aj":"ビーツナ","bj":"ウケザル","rate":62.0,"n":729},
+      {"a":"Lamplet","b":"Steamscuttle","aj":"ホタンプ","bj":"ジョウキガニ","rate":60.5,"n":827},
+      {"a":"Lamplet","b":"Swoonet","aj":"ホタンプ","bj":"ウトリスワン","rate":60.3,"n":7556},
+      {"a":"Brimtoad","b":"Cinnabark","aj":"イオウガマ","bj":"シンシャコマ","rate":59.9,"n":2534},
+      {"a":"Brimtoad","b":"Scorubble","aj":"イオウガマ","bj":"ガレサソ","rate":59.3,"n":666}
+    ],
+    "late": [
+      {"a":"Rubbin","b":"Vipair","aj":"ゴミバケ","bj":"ツボハブ","rate":66.7,"n":439},
+      {"a":"Gemwing","b":"Sproach","aj":"タマバネ","bj":"クサブリ","rate":65.4,"n":2792},
+      {"a":"Ratacomb","b":"Shikitsune","aj":"カタコネズ","bj":"シキツネ","rate":63.9,"n":2380},
+      {"a":"Petrirex","b":"Shikitsune","aj":"ホネリュウ","bj":"シキツネ","rate":63.6,"n":17481},
+      {"a":"Ratacomb","b":"Rattleghast","aj":"カタコネズ","bj":"ユウダ","rate":63.3,"n":474},
+      {"a":"Lumijel","b":"Snapscald","aj":"トウロクラゲ","bj":"ネッポウエビ","rate":62.9,"n":442},
+      {"a":"Opalion","b":"Rhizuka","aj":"オパジシ","bj":"ホウサイ","rate":62.6,"n":636},
+      {"a":"Dollhime","b":"Rubbin","aj":"ヒナヒメ","bj":"ゴミバケ","rate":60.4,"n":2111},
+      {"a":"Dollhime","b":"Pawsperity","aj":"ヒナヒメ","bj":"マネキパンチ","rate":60.3,"n":333},
+      {"a":"Ouroblaze","b":"Steamscuttle","aj":"グレンリュウ","bj":"ジョウキガニ","rate":60.0,"n":372},
+      {"a":"Cinnabark","b":"Vipair","aj":"シンシャコマ","bj":"ツボハブ","rate":59.5,"n":1901},
+      {"a":"Bonshell","b":"Opalion","aj":"ボンサイガメ","bj":"オパジシ","rate":59.0,"n":1864},
+      {"a":"Aviarab","b":"Gemwing","aj":"ヒコウチュウ","bj":"タマバネ","rate":57.6,"n":819},
+      {"a":"Lumijel","b":"Swoonet","aj":"トウロクラゲ","bj":"ウトリスワン","rate":56.9,"n":2274},
+      {"a":"Dewlotl","b":"Swoonet","aj":"ツユロトル","bj":"ウトリスワン","rate":55.8,"n":874}
+    ]
+  }
 };
 (function(){
   var list = document.getElementById('phaseList');
   if(!list) return;
   var cur = 'early';
+  var region = 'all';
+  var periodEl = document.getElementById('phasePeriod');
+  var PHASE_PERIODS = {
+    'all': '集計期間 2026年11月13日〜16日、両地方合算',
+    'starter': '集計期間 2026年11月13日〜14日、バンソウのみ',
+    'oshima': '集計期間 2026年11月13日〜14日、ジントのみ'
+  };
   function monHtml(en, jpFallback){
     var d = byEn[en];
     var name = d ? d.jp : jpFallback;
@@ -2497,7 +2618,8 @@ var PHASE_PAIRS = {
       + '<span class="ph-name">'+name+'</span></button>';
   }
   function renderPhase(){
-    var rows = PHASE_PAIRS[cur] || [];
+    var rows = (PHASE_PAIRS[region] && PHASE_PAIRS[region][cur]) || [];
+    if(periodEl) periodEl.textContent = PHASE_PERIODS[region] || '';
     list.innerHTML = rows.map(function(p, i){
       return '<div class="ph-row'+(i===0 ? ' top1' : '')+'">'
         + '<span class="ph-rank">'+(i+1)+'</span>'
@@ -2516,6 +2638,13 @@ var PHASE_PAIRS = {
     c.addEventListener('click', function(){
       cur = c.getAttribute('data-phase');
       document.querySelectorAll('#phaseChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x===c ? 'true' : 'false'); });
+      renderPhase();
+    });
+  });
+  document.querySelectorAll('#phaseRegionChips .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      region = c.getAttribute('data-region');
+      document.querySelectorAll('#phaseRegionChips .chip').forEach(function(x){ x.setAttribute('aria-pressed', x===c ? 'true' : 'false'); });
       renderPhase();
     });
   });
