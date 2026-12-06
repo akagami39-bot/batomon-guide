@@ -488,6 +488,7 @@
   .mk-nosteal{background:var(--card2);color:var(--ink);border:1.5px solid #9aa0a8;}
   .mk-nosteal svg{flex:none;display:block;}
   .mk-random{background:#8b5cf6;color:#fff;}
+  .mk-shop{background:#2e8b74;color:#fff;}
   .mk-grant{background:var(--card);color:var(--ink);border:1.5px dashed var(--ink2);}
   .mk-typechip{font-size:.68rem;padding:.14rem .5rem;line-height:1.5;}
   .mk-grid{display:inline-grid;grid-template-columns:repeat(3,10px);grid-template-rows:repeat(2,10px);gap:2px;padding:3px;border:1.5px solid var(--line2);border-radius:5px;background:var(--card2);flex:none;}
@@ -1592,6 +1593,7 @@
         <span class="mk-chip mk-nosteal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="16.5" r="4.2"></circle><path d="M10.8 13.2 L20 4"></path><path d="M16.5 7.5 L20 11"></path><path d="M13.8 10.2 L17 13.4"></path></svg>盗まれない</span><span class="mk-legend-txt">ごうとうに盗まれない</span>
         <span class="ttag tt-doku mk-typechip">どく</span><span class="mk-legend-txt">タイプ色のチップ＝そのタイプ限定</span>
         <span class="mk-chip mk-grant" style="border-color:#abc6e9">ひこう付与</span><span class="mk-legend-txt">破線チップ＝そのタイプを付与する</span>
+        <span class="mk-chip mk-shop">ショップ限定</span><span class="mk-legend-txt">ショップのバトモンが対象</span>
       </div>
       <div class="mk-legend-row">
         <span class="mk-grid" aria-hidden="true"><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span></span><span class="mk-legend-txt">ミニマス＝効果が効くマス（上段3マス・下段3マス）</span>
@@ -1607,6 +1609,7 @@
       <button type="button" class="chip" data-mfilter="ns" aria-pressed="false">盗まれない</button>
       <button type="button" class="chip" data-mfilter="type" aria-pressed="false">タイプ限定</button>
       <button type="button" class="chip" data-mfilter="grid" aria-pressed="false">マス指定あり</button>
+      <button type="button" class="chip" data-mfilter="shop" aria-pressed="false">ショップ限定</button>
       <span class="mk-count" id="trinketFilterCount" aria-live="polite"></span>
     </div>
     <nav class="rarity-nav" id="trinketNav" aria-label="トリンケットのレアリティへジャンプ"></nav>
@@ -1621,6 +1624,7 @@
       <div class="mk-legend-row">
         <span class="ttag tt-doku mk-typechip">どく</span><span class="mk-legend-txt">タイプ色のチップ＝そのタイプ限定</span>
         <span class="mk-chip mk-random">ランダム付与</span><span class="mk-legend-txt">ランダムなタイプなどを付与する</span>
+        <span class="mk-chip mk-shop">ショップ限定</span><span class="mk-legend-txt">ショップのバトモンが対象</span>
       </div>
       <div class="mk-legend-row">
         <span class="mk-grid" aria-hidden="true"><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span></span><span class="mk-legend-txt">ミニマス＝効果が効くマス（上段3マス・下段3マス）</span>
@@ -1634,6 +1638,7 @@
       <button type="button" class="chip" data-mfilter="type" aria-pressed="false">タイプ限定</button>
       <button type="button" class="chip" data-mfilter="random" aria-pressed="false">ランダム付与</button>
       <button type="button" class="chip" data-mfilter="grid" aria-pressed="false">マス限定</button>
+      <button type="button" class="chip" data-mfilter="shop" aria-pressed="false">ショップ限定</button>
       <span class="mk-count" id="itemFilterCount" aria-live="polite"></span>
     </div>
     <p class="mk-filternote">絞り込みは下のポーション（魔女専用）にも同じ条件でかかります。</p>
@@ -3500,7 +3505,7 @@ function tierBadgeTk(x, kind){
   return '<span class="tbadge tier-'+st.t+'">'+label+'</span>';
 }
 /* ===== catalog markers（2026-12-06 仕様：動画の目印＋効果文判定を機械生成したペイロードが正本） ===== */
-var MARKERS = {"trinkets":{"おとくばこ":{"u":1},"かぎつきのはこ":{"c":1},"たからの地図":{"c":1},"ふつうのルアー":{"u":1,"ns":1},"クイックフラッグ":{"grid":[1,0,0,1,0,0]},"スピードホイッスル":{"c":1},"テンポチャーム":{"u":1},"ミニコピー機":{"c":1},"あまいルアー":{"u":1,"ns":1},"ちょきんばこ":{"u":1},"どくのオーブ":{"type":"どく"},"どくのベル":{"type":"どく"},"ほのおのオーブ":{"type":"ほのお"},"ほのおのベル":{"type":"ほのお"},"むしとりあみ":{"u":1,"type":"むし"},"よくばりグローブ":{"c":1},"アースクレスト":{"grid":[0,0,1,0,0,1]},"エコーチャーム":{"u":1},"シークレスト":{"grid":[0,0,1,0,0,1]},"パワークラウン":{"grid":[0,1,0,0,0,0]},"ラリーフラッグ":{"grid":[1,0,0,1,0,0]},"つばさのカセキ":{"type":"ひこう"},"あおいおこう":{"c":1,"ns":1},"いかさまサイコロ":{"u":1,"ns":1},"いにしえのはね":{"u":1,"c":1},"きんぞくバット":{"u":1},"つうしんケーブル":{"u":1,"ns":1,"grid":[1,1,1,1,1,1]},"ゲームコイン":{"u":1,"c":1},"スピードクレスト":{"grid":[0,0,1,0,0,1]},"テラリウム":{"type":"むし"},"ニセきんかい":{"u":1,"ns":1},"メガコピー機":{"c":1},"ニセダイヤ":{"c":1},"VIPパス":{"u":1,"ns":1},"するどいくちばし":{"type":"ひこう"},"なぞのマスク":{"c":1},"むらさきのおこう":{"c":1,"ns":1},"アップグレードディスク":{"c":1},"エコーベル":{"u":1},"グロウランプ":{"u":1,"type":"くさ"},"ヘイストクラウン":{"grid":[0,1,0,0,0,0]},"モメンタムフラッグ":{"grid":[1,0,0,1,0,0]},"リピーターチャーム":{"u":1},"ロケットブーツ":{"u":1,"grant":"ひこう"},"ふしぎなおまもり":{"u":1},"きんのおこう":{"c":1,"ns":1},"つばさのクラウン":{"u":1,"grid":[0,1,0,0,0,0]},"ふしぎなたからばこ":{"u":1},"アメのびん":{"u":1},"ドリアドのおまもり":{"u":1},"しんぴのおこう":{"c":1,"ns":1},"にじいろのしんじゅ":{"u":1},"アルファクラウン":{"u":1,"grid":[1,2,1,1,1,1]},"ハイパーコピー機":{"u":1},"マスタークラウン":{"grid":[0,1,0,0,0,0]},"超強化ディスク":{"c":1}},"items":{"くろいヘドロ":{"type":"どく"},"ひかるこいし":{"type":"いわ"},"バッテリーパック":{"type":"でんき"},"ホットペッパー":{"type":"ほのお"},"ミスティックパール":{"type":"みず"},"グロースポーション":{"random":1},"ミニレインボーポーション":{"random":1},"レインボーポーション":{"random":1},"ナナのみ":{"grid":[0,0,0,0,0,1]},"ポムのみ":{"grid":[0,0,0,0,0,1]},"まほうのなわ":{"grid":[0,3,0,0,0,0]}}};
+var MARKERS = {"trinkets":{"おとくばこ":{"u":1},"かぎつきのはこ":{"c":1},"たからの地図":{"c":1},"ふつうのルアー":{"u":1,"ns":1},"クイックフラッグ":{"grid":[1,0,0,1,0,0]},"スピードホイッスル":{"c":1},"テンポチャーム":{"u":1},"ミニコピー機":{"c":1},"あまいルアー":{"u":1,"ns":1},"ちょきんばこ":{"u":1},"どくのオーブ":{"type":"どく"},"どくのベル":{"type":"どく","shop":1},"ほのおのオーブ":{"type":"ほのお"},"ほのおのベル":{"type":"ほのお","shop":1},"むしとりあみ":{"u":1,"type":"むし","shop":1},"よくばりグローブ":{"c":1},"アースクレスト":{"grid":[0,0,1,0,0,1]},"エコーチャーム":{"u":1},"シークレスト":{"grid":[0,0,1,0,0,1]},"パワークラウン":{"grid":[0,1,0,0,0,0]},"ラリーフラッグ":{"grid":[1,0,0,1,0,0]},"つばさのカセキ":{"type":"ひこう"},"あおいおこう":{"c":1,"ns":1},"いかさまサイコロ":{"u":1,"ns":1},"いにしえのはね":{"u":1,"c":1},"きんぞくバット":{"u":1},"つうしんケーブル":{"u":1,"ns":1,"grid":[1,1,1,1,1,1]},"ゲームコイン":{"u":1,"c":1},"スピードクレスト":{"grid":[0,0,1,0,0,1]},"テラリウム":{"type":"むし"},"ニセきんかい":{"u":1,"ns":1},"メガコピー機":{"c":1},"ニセダイヤ":{"c":1},"VIPパス":{"u":1,"ns":1},"するどいくちばし":{"type":"ひこう"},"なぞのマスク":{"c":1},"むらさきのおこう":{"c":1,"ns":1},"アップグレードディスク":{"c":1},"エコーベル":{"u":1},"グロウランプ":{"u":1,"type":"くさ"},"ヘイストクラウン":{"grid":[0,1,0,0,0,0]},"モメンタムフラッグ":{"grid":[1,0,0,1,0,0]},"リピーターチャーム":{"u":1},"ロケットブーツ":{"u":1,"grant":"ひこう","shop":1},"ふしぎなおまもり":{"u":1},"きんのおこう":{"c":1,"ns":1},"つばさのクラウン":{"u":1,"grid":[0,1,0,0,0,0]},"ふしぎなたからばこ":{"u":1},"アメのびん":{"u":1},"ドリアドのおまもり":{"u":1},"しんぴのおこう":{"c":1,"ns":1},"にじいろのしんじゅ":{"u":1,"shop":1},"アルファクラウン":{"u":1,"grid":[1,2,1,1,1,1]},"ハイパーコピー機":{"u":1},"マスタークラウン":{"grid":[0,1,0,0,0,0]},"超強化ディスク":{"c":1},"クイックベル":{"shop":1},"サファイアのゆびわ":{"shop":1},"トパーズのゆびわ":{"shop":1},"パワーベル":{"shop":1},"ブリッツベル":{"shop":1},"マイティベル":{"shop":1}},"items":{"くろいヘドロ":{"type":"どく"},"ひかるこいし":{"type":"いわ"},"バッテリーパック":{"type":"でんき"},"ホットペッパー":{"type":"ほのお"},"ミスティックパール":{"type":"みず"},"グロースポーション":{"random":1},"ミニレインボーポーション":{"random":1},"レインボーポーション":{"random":1},"ナナのみ":{"grid":[0,0,0,0,0,1]},"ポムのみ":{"grid":[0,0,0,0,0,1]},"まほうのなわ":{"grid":[0,3,0,0,0,0]},"クーポン":{"shop":1},"きらめきポーション":{"shop":1}}};
 var MK_TYPE_BG = {"ほのお":"#dc7349","みず":"#6289c4","でんき":"#f2dd66","くさ":"#7db456","どく":"#76599c","ひこう":"#abc6e9","いわ":"#9e7e4b","むし":"#a2a54e","ゴースト":"#443d5e","ドラゴン":"#555fa2","かくとう":"#e4aa54","はがね":"#84adcd","つくも":"#b282b4","ニュートラル":"#a3b3c8"};
 var MK_KEY_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="16.5" r="4.2"></circle><path d="M10.8 13.2 L20 4"></path><path d="M16.5 7.5 L20 11"></path><path d="M13.8 10.2 L17 13.4"></path></svg>';
 function markerOf(x, kind){
@@ -3522,6 +3527,7 @@ function markerRowHTML(x, kind){
   if(m.type) h += '<span class="ttag tt-'+(TYPE_CLS[m.type]||'neutral')+' mk-typechip">'+m.type+'</span>';
   if(m.grant) h += '<span class="mk-chip mk-grant" style="border-color:'+(MK_TYPE_BG[m.grant]||'#9aa0a8')+'">'+m.grant+'付与</span>';
   if(m.random) h += '<span class="mk-chip mk-random">ランダム付与</span>';
+  if(m.shop) h += '<span class="mk-chip mk-shop">ショップ限定</span>';
   if(m.grid) h += markerGridHTML(m.grid);
   return h ? '<div class="mk-row">'+h+'</div>' : '';
 }
