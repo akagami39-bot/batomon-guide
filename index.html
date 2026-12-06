@@ -480,6 +480,31 @@
   .tk-price{font-size:.74rem;font-weight:900;color:var(--ink2);margin-top:.3rem;}
   .tk-price b{color:var(--accent);font-size:.9rem;}
   .tk-note{font-size:.68rem;line-height:1.5;color:var(--ink2);font-weight:700;margin-top:.35rem;text-align:left;width:100%;border-top:1.5px dashed var(--line);padding-top:.3rem;}
+  /* ===== catalog markers（ユニーク／使い切り／盗まれない／タイプ／マス） ===== */
+  .mk-row{display:flex;gap:.32rem;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:.4rem;width:100%;}
+  .mk-chip{display:inline-flex;align-items:center;gap:.28rem;font-size:.68rem;font-weight:900;border-radius:4px;padding:.14rem .5rem;line-height:1.5;white-space:nowrap;}
+  .mk-unique{background:#e8862e;color:#fff;}
+  .mk-consume{background:#4a4f57;color:#fff;}
+  .mk-nosteal{background:var(--card2);color:var(--ink);border:1.5px solid #9aa0a8;}
+  .mk-nosteal svg{flex:none;display:block;}
+  .mk-random{background:#8b5cf6;color:#fff;}
+  .mk-grant{background:var(--card);color:var(--ink);border:1.5px dashed var(--ink2);}
+  .mk-typechip{font-size:.68rem;padding:.14rem .5rem;line-height:1.5;}
+  .mk-grid{display:inline-grid;grid-template-columns:repeat(3,10px);grid-template-rows:repeat(2,10px);gap:2px;padding:3px;border:1.5px solid var(--line2);border-radius:5px;background:var(--card2);flex:none;}
+  .mk-cell{border-radius:2px;background:transparent;border:1px solid var(--line);}
+  .mk-c1{background:#3a7bd5;border-color:#3a7bd5;}
+  .mk-c2{background:#e8862e;border-color:#e8862e;}
+  .mk-c3{background:#d6455b;border-color:#d6455b;}
+  .mk-gridwrap{display:inline-flex;align-items:center;gap:.35rem;}
+  .mk-enemy{color:#d6455b;font-weight:900;font-size:.7rem;white-space:nowrap;}
+  .mk-legend{background:var(--card);border:2px solid var(--line2);border-radius:10px;box-shadow:var(--shadow);padding:.7rem .9rem;margin-top:1rem;}
+  .mk-legend-title{font-weight:900;font-size:.85rem;color:var(--ink2);}
+  .mk-legend-row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-top:.5rem;}
+  .mk-legend-txt{font-size:.76rem;font-weight:700;color:var(--ink2);margin-right:.55rem;}
+  .mk-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;flex:none;}
+  .mk-filters{margin-top:.85rem;}
+  .mk-count{font-size:.8rem;font-weight:900;color:var(--accent);}
+  .mk-filternote{font-size:.72rem;font-weight:700;color:var(--ink2);margin-top:.35rem;}
   /* タブは複数行に折り返して全タブを一覧表示する（上の .tabs-in 定義が正本） */
   /* ===== glossary ===== */
   a.glink{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}
@@ -1559,6 +1584,31 @@
 <div class="tabpage" id="page-trinkets" role="tabpanel" aria-labelledby="tabbtn-trinkets" hidden>
   <div class="pagewrap">
     <div class="datanote">日本語名・効果文は実機（日本語版）のスクショで確認した<b>公式日本語</b>（全95件）。並びは図鑑と同じく<b>レアリティ昇順＋各レアリティ内はゲーム内図鑑の表示順</b>（イベント入手の12件は各レアリティ帯の末尾に配置し、「イベント」タグを付けた）。アイコンは英語版データ（batomon.com／Balance 28）のものを使用。ティアバッジは Balance 28 の現行ティアで、データ不足のものは前回（Balance 27）のティアを「前回」バッジ（薄い色）で参照表示する（現行データではない）。</div>
+    <div class="mk-legend" aria-label="目印の凡例">
+      <div class="mk-legend-title">目印の凡例</div>
+      <div class="mk-legend-row">
+        <span class="mk-chip mk-unique">ユニーク</span><span class="mk-legend-txt">1個しか持てない</span>
+        <span class="mk-chip mk-consume">使い切り</span><span class="mk-legend-txt">使うと無くなる</span>
+        <span class="mk-chip mk-nosteal"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="16.5" r="4.2"></circle><path d="M10.8 13.2 L20 4"></path><path d="M16.5 7.5 L20 11"></path><path d="M13.8 10.2 L17 13.4"></path></svg>盗まれない</span><span class="mk-legend-txt">ごうとうに盗まれない</span>
+        <span class="ttag tt-doku mk-typechip">どく</span><span class="mk-legend-txt">タイプ色のチップ＝そのタイプ限定</span>
+        <span class="mk-chip mk-grant" style="border-color:#abc6e9">ひこう付与</span><span class="mk-legend-txt">破線チップ＝そのタイプを付与する</span>
+      </div>
+      <div class="mk-legend-row">
+        <span class="mk-grid" aria-hidden="true"><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span></span><span class="mk-legend-txt">ミニマス＝効果が効くマス（上段3マス・下段3マス）</span>
+        <span class="mk-swatch mk-c2"></span><span class="mk-legend-txt">オレンジ＝基準になるマス</span>
+        <span class="mk-swatch mk-c3"></span><span class="mk-legend-txt">赤＝敵のマス</span>
+      </div>
+    </div>
+    <div class="chips mk-filters" id="trinketMarkerChips" role="group" aria-label="目印でトリンケットを絞り込む">
+      <span class="lbl">目印で絞り込み</span>
+      <button type="button" class="chip" data-mfilter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="chip" data-mfilter="u" aria-pressed="false">ユニーク</button>
+      <button type="button" class="chip" data-mfilter="c" aria-pressed="false">使い切り</button>
+      <button type="button" class="chip" data-mfilter="ns" aria-pressed="false">盗まれない</button>
+      <button type="button" class="chip" data-mfilter="type" aria-pressed="false">タイプ限定</button>
+      <button type="button" class="chip" data-mfilter="grid" aria-pressed="false">マス指定あり</button>
+      <span class="mk-count" id="trinketFilterCount" aria-live="polite"></span>
+    </div>
     <nav class="rarity-nav" id="trinketNav" aria-label="トリンケットのレアリティへジャンプ"></nav>
     <div id="trinketList"></div>
   </div>
@@ -1566,6 +1616,27 @@
 <div class="tabpage" id="page-items" role="tabpanel" aria-labelledby="tabbtn-items" hidden>
   <div class="pagewrap">
     <div class="datanote">日本語名は実機（日本語版）図鑑のスクショで確認した<b>公式日本語</b>（全54件すべて確認済み）。価格は英語版データ（batomon.com／Balance 28）のゴールド表記。並びは<b>レアリティ昇順＋各レアリティ内はゲーム内図鑑の表示順</b>。掲載は通常アイテム39件とポーション15件の全54件で、ポーションは魔女専用アイテムのため、通常アイテムとは分けて一番下に掲載している。効果文は全54件に公式日本語が入っている。</div>
+    <div class="mk-legend" aria-label="目印の凡例">
+      <div class="mk-legend-title">目印の凡例</div>
+      <div class="mk-legend-row">
+        <span class="ttag tt-doku mk-typechip">どく</span><span class="mk-legend-txt">タイプ色のチップ＝そのタイプ限定</span>
+        <span class="mk-chip mk-random">ランダム付与</span><span class="mk-legend-txt">ランダムなタイプなどを付与する</span>
+      </div>
+      <div class="mk-legend-row">
+        <span class="mk-grid" aria-hidden="true"><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span><span class="mk-cell mk-c1"></span></span><span class="mk-legend-txt">ミニマス＝効果が効くマス（上段3マス・下段3マス）</span>
+        <span class="mk-swatch mk-c2"></span><span class="mk-legend-txt">オレンジ＝基準になるマス</span>
+        <span class="mk-swatch mk-c3"></span><span class="mk-legend-txt">赤＝敵のマス（「敵」の字が付く）</span>
+      </div>
+    </div>
+    <div class="chips mk-filters" id="itemMarkerChips" role="group" aria-label="目印でアイテムを絞り込む">
+      <span class="lbl">目印で絞り込み</span>
+      <button type="button" class="chip" data-mfilter="all" aria-pressed="true">すべて</button>
+      <button type="button" class="chip" data-mfilter="type" aria-pressed="false">タイプ限定</button>
+      <button type="button" class="chip" data-mfilter="random" aria-pressed="false">ランダム付与</button>
+      <button type="button" class="chip" data-mfilter="grid" aria-pressed="false">マス限定</button>
+      <span class="mk-count" id="itemFilterCount" aria-live="polite"></span>
+    </div>
+    <p class="mk-filternote">絞り込みは下のポーション（魔女専用）にも同じ条件でかかります。</p>
     <nav class="rarity-nav" id="itemNav" aria-label="アイテムのレアリティへジャンプ"></nav>
     <div id="itemList"></div>
     <section class="block" aria-label="ポーション（魔女専用）">
@@ -3428,10 +3499,55 @@ function tierBadgeTk(x, kind){
   var label = (pv && pv !== st.t) ? pv+'→'+st.t+'ティア' : st.t+'ティア';
   return '<span class="tbadge tier-'+st.t+'">'+label+'</span>';
 }
+/* ===== catalog markers（2026-12-06 仕様：動画の目印＋効果文判定を機械生成したペイロードが正本） ===== */
+var MARKERS = {"trinkets":{"おとくばこ":{"u":1},"かぎつきのはこ":{"c":1},"たからの地図":{"c":1},"ふつうのルアー":{"u":1,"ns":1},"クイックフラッグ":{"grid":[1,0,0,1,0,0]},"スピードホイッスル":{"c":1},"テンポチャーム":{"u":1},"ミニコピー機":{"c":1},"あまいルアー":{"u":1,"ns":1},"ちょきんばこ":{"u":1},"どくのオーブ":{"type":"どく"},"どくのベル":{"type":"どく"},"ほのおのオーブ":{"type":"ほのお"},"ほのおのベル":{"type":"ほのお"},"むしとりあみ":{"u":1,"type":"むし"},"よくばりグローブ":{"c":1},"アースクレスト":{"grid":[0,0,1,0,0,1]},"エコーチャーム":{"u":1},"シークレスト":{"grid":[0,0,1,0,0,1]},"パワークラウン":{"grid":[0,1,0,0,0,0]},"ラリーフラッグ":{"grid":[1,0,0,1,0,0]},"つばさのカセキ":{"type":"ひこう"},"あおいおこう":{"c":1,"ns":1},"いかさまサイコロ":{"u":1,"ns":1},"いにしえのはね":{"u":1,"c":1},"きんぞくバット":{"u":1},"つうしんケーブル":{"u":1,"ns":1,"grid":[1,1,1,1,1,1]},"ゲームコイン":{"u":1,"c":1},"スピードクレスト":{"grid":[0,0,1,0,0,1]},"テラリウム":{"type":"むし"},"ニセきんかい":{"u":1,"ns":1},"メガコピー機":{"c":1},"ニセダイヤ":{"c":1},"VIPパス":{"u":1,"ns":1},"するどいくちばし":{"type":"ひこう"},"なぞのマスク":{"c":1},"むらさきのおこう":{"c":1,"ns":1},"アップグレードディスク":{"c":1},"エコーベル":{"u":1},"グロウランプ":{"u":1,"type":"くさ"},"ヘイストクラウン":{"grid":[0,1,0,0,0,0]},"モメンタムフラッグ":{"grid":[1,0,0,1,0,0]},"リピーターチャーム":{"u":1},"ロケットブーツ":{"u":1,"grant":"ひこう"},"ふしぎなおまもり":{"u":1},"きんのおこう":{"c":1,"ns":1},"つばさのクラウン":{"u":1,"grid":[0,1,0,0,0,0]},"ふしぎなたからばこ":{"u":1},"アメのびん":{"u":1},"ドリアドのおまもり":{"u":1},"しんぴのおこう":{"c":1,"ns":1},"にじいろのしんじゅ":{"u":1},"アルファクラウン":{"u":1,"grid":[1,2,1,1,1,1]},"ハイパーコピー機":{"u":1},"マスタークラウン":{"grid":[0,1,0,0,0,0]},"超強化ディスク":{"c":1}},"items":{"くろいヘドロ":{"type":"どく"},"ひかるこいし":{"type":"いわ"},"バッテリーパック":{"type":"でんき"},"ホットペッパー":{"type":"ほのお"},"ミスティックパール":{"type":"みず"},"グロースポーション":{"random":1},"ミニレインボーポーション":{"random":1},"レインボーポーション":{"random":1},"ナナのみ":{"grid":[0,0,0,0,0,1]},"ポムのみ":{"grid":[0,0,0,0,0,1]},"まほうのなわ":{"grid":[0,3,0,0,0,0]}}};
+var MK_TYPE_BG = {"ほのお":"#dc7349","みず":"#6289c4","でんき":"#f2dd66","くさ":"#7db456","どく":"#76599c","ひこう":"#abc6e9","いわ":"#9e7e4b","むし":"#a2a54e","ゴースト":"#443d5e","ドラゴン":"#555fa2","かくとう":"#e4aa54","はがね":"#84adcd","つくも":"#b282b4","ニュートラル":"#a3b3c8"};
+var MK_KEY_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="16.5" r="4.2"></circle><path d="M10.8 13.2 L20 4"></path><path d="M16.5 7.5 L20 11"></path><path d="M13.8 10.2 L17 13.4"></path></svg>';
+function markerOf(x, kind){
+  var src = kind === 'trinket' ? MARKERS.trinkets : MARKERS.items;
+  return src[x.jp] || null;
+}
+function markerGridHTML(grid){
+  var enemy = grid.indexOf(3) > -1;
+  var cells = grid.map(function(v){ return '<span class="mk-cell mk-c'+v+'"></span>'; }).join('');
+  return '<span class="mk-gridwrap">'+(enemy ? '<span class="mk-enemy">敵</span>' : '')+'<span class="mk-grid" role="img" aria-label="効果が効くマス">'+cells+'</span></span>';
+}
+function markerRowHTML(x, kind){
+  var m = markerOf(x, kind);
+  if(!m) return '';
+  var h = '';
+  if(m.u) h += '<span class="mk-chip mk-unique">ユニーク</span>';
+  if(m.c) h += '<span class="mk-chip mk-consume">使い切り</span>';
+  if(m.ns) h += '<span class="mk-chip mk-nosteal">'+MK_KEY_SVG+'盗まれない</span>';
+  if(m.type) h += '<span class="ttag tt-'+(TYPE_CLS[m.type]||'neutral')+' mk-typechip">'+m.type+'</span>';
+  if(m.grant) h += '<span class="mk-chip mk-grant" style="border-color:'+(MK_TYPE_BG[m.grant]||'#9aa0a8')+'">'+m.grant+'付与</span>';
+  if(m.random) h += '<span class="mk-chip mk-random">ランダム付与</span>';
+  if(m.grid) h += markerGridHTML(m.grid);
+  return h ? '<div class="mk-row">'+h+'</div>' : '';
+}
+var tkMarkerFilter = {};
+var itMarkerFilter = {};
+function markerPass(x, kind){
+  var f = kind === 'trinket' ? tkMarkerFilter : itMarkerFilter;
+  var keys = Object.keys(f).filter(function(k){ return f[k]; });
+  if(!keys.length) return true;
+  var m = markerOf(x, kind);
+  if(!m) return false;
+  return keys.every(function(k){
+    if(k === 'type') return !!m.type;
+    if(k === 'grid') return !!m.grid;
+    if(k === 'random') return !!m.random;
+    return !!m[k];
+  });
+}
+function markerActiveCount(kind){
+  var f = kind === 'trinket' ? tkMarkerFilter : itMarkerFilter;
+  return Object.keys(f).filter(function(k){ return f[k]; }).length;
+}
 function renderCatalog(listEl, navEl, list, kind){
   var sections=[], nav=[];
   CAT_SECTIONS.forEach(function(sec){
-    var group=list.filter(function(x){ return x.rarity===sec.key; });
+    var group=list.filter(function(x){ return x.rarity===sec.key && markerPass(x, kind); });
     if(!group.length) return;
     var cls=sec.key.replace(/\s/g,'');
     var sid=kind+'-'+cls;
@@ -3441,17 +3557,59 @@ function renderCatalog(listEl, navEl, list, kind){
       return '<article class="tkcard"><div class="spritebox"><img src="'+x.img+'" alt="'+x.jp+'のアイコン" loading="lazy" /></div>'
         +'<div class="jp">'+x.jp+'</div><div class="en">'+x.en+'</div>'
         +'<div class="badges"><span class="badge r-'+cls+'">'+sec.jp+'</span>'+(x.event?'<span class="badge r-Event">イベント</span>':'')+(x.unconfirmed?'<span class="badge r-none">未確認</span>':'')+tierBadgeTk(x, kind)+'</div>'
+        + markerRowHTML(x, kind)
         + price + fx + (x.note?'<div class="tk-note">'+x.note+'</div>':'') + '</article>';
     }).join('');
     sections.push('<section class="rarity-section" id="'+sid+'" aria-label="'+sec.jp+'"><h2 class="rarity-head rh-'+cls+'"><span class="rdot" aria-hidden="true"></span><span class="rname">'+sec.jp+'</span><span class="ren">'+sec.en+'</span><span class="rcount">'+group.length+'件</span></h2><div class="grid">'+cards+'</div></section>');
     nav.push('<a href="#'+sid+'">'+sec.jp+'<span class="n">'+group.length+'件</span></a>');
   });
-  listEl.innerHTML=sections.join('');
+  listEl.innerHTML=sections.length ? sections.join('') : '<p class="empty show">目印の絞り込みに合うものがありません。「すべて」を押すと戻ります。</p>';
   navEl.innerHTML=nav.join('');
 }
-renderCatalog(document.getElementById('trinketList'), document.getElementById('trinketNav'), TRINKETS, 'trinket');
-renderCatalog(document.getElementById('itemList'), document.getElementById('itemNav'), ITEMS, 'item');
-renderCatalog(document.getElementById('potionList'), document.getElementById('potionNav'), POTIONS, 'potion');
+function updateMarkerCount(scope){
+  var el = document.getElementById(scope === 'trinket' ? 'trinketFilterCount' : 'itemFilterCount');
+  if(!el) return;
+  if(!markerActiveCount(scope === 'trinket' ? 'trinket' : 'item')){ el.textContent=''; return; }
+  var lists = scope === 'trinket' ? [TRINKETS] : [ITEMS, POTIONS];
+  var kind = scope === 'trinket' ? 'trinket' : 'item';
+  var n = 0;
+  lists.forEach(function(L){ L.forEach(function(x){ if(markerPass(x, kind)) n++; }); });
+  el.textContent = '絞り込み中：'+n+'件';
+}
+function renderTrinkets(){
+  renderCatalog(document.getElementById('trinketList'), document.getElementById('trinketNav'), TRINKETS, 'trinket');
+  updateMarkerCount('trinket');
+}
+function renderItemsAll(){
+  renderCatalog(document.getElementById('itemList'), document.getElementById('itemNav'), ITEMS, 'item');
+  renderCatalog(document.getElementById('potionList'), document.getElementById('potionNav'), POTIONS, 'potion');
+  updateMarkerCount('item');
+}
+function bindMarkerChips(containerId, scope){
+  var box = document.getElementById(containerId);
+  if(!box) return;
+  box.querySelectorAll('button[data-mfilter]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var key = b.getAttribute('data-mfilter');
+      var f = scope === 'trinket' ? tkMarkerFilter : itMarkerFilter;
+      if(key === 'all'){
+        Object.keys(f).forEach(function(k){ f[k] = false; });
+        box.querySelectorAll('button[data-mfilter]').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-mfilter') === 'all' ? 'true' : 'false'); });
+      } else {
+        f[key] = !f[key];
+        b.setAttribute('aria-pressed', f[key] ? 'true' : 'false');
+        var any = Object.keys(f).some(function(k){ return f[k]; });
+        var allBtn = box.querySelector('button[data-mfilter="all"]');
+        if(allBtn) allBtn.setAttribute('aria-pressed', any ? 'false' : 'true');
+      }
+      if(scope === 'trinket') renderTrinkets(); else renderItemsAll();
+    });
+  });
+}
+renderTrinkets();
+renderItemsAll();
+bindMarkerChips('trinketMarkerChips', 'trinket');
+bindMarkerChips('itemMarkerChips', 'item');
 
 /* ===== tier lists (batomon.com ranked tables, Balance 28, fetched 2026-12-06) ===== */
 /* TIER_MON / TIER_TRINKET: en -> {t: tier, wr: win rate %, obs: decided rounds}; null = Not enough ranked observations */
