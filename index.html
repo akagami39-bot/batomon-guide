@@ -213,9 +213,25 @@
 
   /* ===== tabs ===== */
   nav.tabs{position:sticky;top:0;z-index:40;background:var(--bg2);border-bottom:3px solid var(--line2);padding:.55rem .75rem;}
-  .tabs-in{max-width:72rem;margin:0 auto;display:flex;gap:.45rem;flex-wrap:wrap;}
+  .tabs-wrap{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:.45rem;}
+  .tabs-in{display:flex;gap:.45rem;flex-wrap:wrap;min-width:0;}
   .tabbtn{flex:0 0 auto;white-space:nowrap;font-family:"DotGothic16",sans-serif;font-size:1rem;background:var(--card);border:2px solid var(--line2);border-radius:8px;padding:.5rem .8rem;color:var(--ink);box-shadow:var(--shadow);}
   .tabbtn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .tabbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  /* ===== タブバー：コンパクト表示トグル =====
+     展開時（デフォルト）は「一覧を隠す」ボタンの下に全タブが折り返しグリッドで並ぶ。
+     コンパクト時（nav.tabs.is-compact）はトグルとタブ列が1行になり、タブは小さいチップ列として
+     横スクロールする。コンパクト用スタイルはコンテナ（.tabs-in／.tabbtn の親セレクタ）に当てるので、
+     公開版パッチが後から .tabs-in 末尾に追加するタブ（みんなの編成・お問い合わせ）も自動で対象になる。 */
+  .tabs-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:999px;font:inherit;font-weight:900;font-size:.82rem;padding:.28rem .8rem;box-shadow:var(--shadow);white-space:nowrap;flex:none;}
+  .tabs-toggle svg{flex:none;display:block;}
+  .tabs-toggle .tabs-toggle-arrow{font-size:.68rem;line-height:1;}
+  .tabs-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  nav.tabs.is-compact .tabs-wrap{flex-direction:row;align-items:center;flex-wrap:nowrap;}
+  nav.tabs.is-compact .tabs-toggle{align-self:center;font-size:.8rem;padding:.3rem .65rem;}
+  nav.tabs.is-compact .tabs-in{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:.1rem .05rem .2rem;}
+  nav.tabs.is-compact .tabs-in::-webkit-scrollbar{display:none;}
+  nav.tabs.is-compact .tabbtn{font-size:.86rem;padding:.3rem .62rem;border-radius:999px;}
   .tabpage[hidden]{display:none;}
   .pagewrap{max-width:72rem;margin:0 auto;padding:0 1rem 2rem;}
   .datanote{background:var(--card);border:2px solid var(--line2);border-radius:10px;box-shadow:var(--shadow);padding:.7rem .95rem;font-size:.84rem;font-weight:700;color:var(--ink2);margin-top:1rem;}
@@ -984,7 +1000,9 @@
   <h1>バトモン<span class="accent">図鑑</span></h1>
 </header>
 <nav class="tabs" aria-label="セクション切り替え">
-  <div class="tabs-in" role="tablist">
+  <div class="tabs-wrap">
+    <button type="button" class="tabs-toggle" id="tabsToggle" aria-expanded="true" aria-controls="tabsIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span id="tabsToggleLabel">一覧を隠す</span><span class="tabs-toggle-arrow" id="tabsToggleArrow" aria-hidden="true">▲</span></button>
+    <div class="tabs-in" role="tablist" id="tabsIn">
     <button class="tabbtn" role="tab" id="tabbtn-dex" aria-selected="true" aria-controls="page-dex" data-tab="dex">バトモン図鑑</button>
     <button class="tabbtn" role="tab" id="tabbtn-howto" aria-selected="false" aria-controls="page-howto" data-tab="howto">遊び方</button>
     <button class="tabbtn" role="tab" id="tabbtn-trainers" aria-selected="false" aria-controls="page-trainers" data-tab="trainers">トレーナー</button>
@@ -1004,8 +1022,25 @@
     <button class="tabbtn" role="tab" id="tabbtn-download" aria-selected="false" aria-controls="page-download" data-tab="download">ダウンロード</button>
     <button class="tabbtn" role="tab" id="tabbtn-board" aria-selected="false" aria-controls="page-board" data-tab="board">みんなの編成</button>
     <button class="tabbtn" role="tab" id="tabbtn-contact" aria-selected="false" aria-controls="page-contact" data-tab="contact">お問い合わせ</button>
+    </div>
   </div>
 </nav>
+<script>
+/* 初期状態は常に展開表示にする。保存済みのコンパクト状態があっても、
+   ページ最上部では展開を優先する（自動切り替え仕様）。
+   スクロール位置に応じた自動切り替えは本体スクリプト側で行うため、
+   ここでは保存状態を読み込まず、展開表示であることを明示するだけにする。 */
+(function(){
+  var nav = document.querySelector('nav.tabs');
+  if(nav) nav.classList.remove('is-compact');
+  var tg = document.getElementById('tabsToggle');
+  if(tg) tg.setAttribute('aria-expanded','true');
+  var lb = document.getElementById('tabsToggleLabel');
+  if(lb) lb.textContent = '一覧を隠す';
+  var ar = document.getElementById('tabsToggleArrow');
+  if(ar) ar.textContent = '▲';
+})();
+</script>
 <div class="tabpage" id="page-dex" role="tabpanel" aria-labelledby="tabbtn-dex">
 
 
@@ -2511,6 +2546,132 @@ function showTab(name){
 document.querySelectorAll('.tabbtn').forEach(function(b){
   b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); });
 });
+
+/* ===== タブバー：コンパクト表示の切り替え＋スクロール連動の自動切り替え =====
+   - 初期状態は常に展開（全タブ表示）。localStorage の保存状態より初期展開を優先する。
+   - 下へスクロールしてタブバーが画面外に出る位置（ヘッダーを過ぎた位置）を越えたら
+     自動でコンパクト表示（1行チップ列＋「一覧を表示」）にし、上部に残す。
+   - ページ最上部付近まで戻ったら自動で展開表示に戻す。
+   - 閾値にはヒステリシスを持たせる：コンパクト化は nav の自然位置＋56px、
+     展開は nav の自然位置−24px。間（80px幅）では直前の状態を保ち、ガタつきを防ぐ。
+   - 手動の「一覧を表示／一覧を隠す」も従来通り使える。手動切替直後はその状態を保持し
+     （manualHold）、自動判定と一致する境界に達するか、保持位置から 160px 以上
+     スクロールしたら保持を解除して自動判定に戻る。 */
+(function(){
+  var KEY = 'batomon-tabs-compact';
+  var nav = document.querySelector('nav.tabs');
+  var toggle = document.getElementById('tabsToggle');
+  var label = document.getElementById('tabsToggleLabel');
+  var arrow = document.getElementById('tabsToggleArrow');
+  var tabsIn = document.getElementById('tabsIn');
+  if(!nav || !toggle || !tabsIn) return;
+  function isCompact(){ return nav.classList.contains('is-compact'); }
+  function syncToggle(){
+    var c = isCompact();
+    toggle.setAttribute('aria-expanded', c ? 'false' : 'true');
+    if(label) label.textContent = c ? '一覧を表示' : '一覧を隠す';
+    if(arrow) arrow.textContent = c ? '▼' : '▲';
+  }
+  function scrollTabIntoView(btn){
+    if(!btn || !isCompact()) return;
+    var br = btn.getBoundingClientRect();
+    var ir = tabsIn.getBoundingClientRect();
+    if(!br.width || !ir.width) return;
+    var delta = (br.left + br.width / 2) - (ir.left + ir.width / 2);
+    if(Math.abs(delta) < 4) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tabsIn.scrollBy({left: delta, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  function scrollActiveIntoView(){
+    scrollTabIntoView(tabsIn.querySelector('.tabbtn[aria-selected="true"]'));
+  }
+  function apply(on, save){
+    nav.classList.toggle('is-compact', !!on);
+    syncToggle();
+    if(save){
+      try{ localStorage.setItem(KEY, on ? '1' : '0'); }catch(e){ /* 保存できない環境では今回の表示だけ切り替える */ }
+    }
+    if(typeof syncTabsH === 'function') syncTabsH();
+    if(on) window.requestAnimationFrame(scrollActiveIntoView);
+  }
+  /* --- 自動切り替え --- */
+  function scrollYNow(){
+    return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function navTopPos(){
+    /* sticky の nav 自身の offsetTop はブラウザによって吸着中の値が揺れるため、
+       直前のヘッダーの高さ（＝ nav の自然な上端位置）を正とする。取れない時だけ nav に fallback */
+    var hdr = document.querySelector('header.top');
+    if(hdr && hdr.offsetHeight) return hdr.offsetHeight;
+    var t = 0;
+    try{ t = nav.offsetTop || 0; }catch(e){ t = 0; }
+    return t;
+  }
+  function compactThreshold(){ return navTopPos() + 56; }
+  function expandThreshold(){ var t = navTopPos() - 24; return t > 0 ? t : 0; }
+  function autoFor(y){
+    if(y >= compactThreshold()) return true;
+    if(y <= expandThreshold()) return false;
+    return null;
+  }
+  var manualHold = null;
+  var HOLD_DISTANCE = 160;
+  function evaluateAuto(){
+    var y = scrollYNow();
+    if(manualHold){
+      var auto = autoFor(y);
+      if(auto !== null && auto === manualHold.compact){
+        manualHold = null;
+      }else if(Math.abs(y - manualHold.y) >= HOLD_DISTANCE){
+        manualHold = null;
+      }else{
+        return;
+      }
+    }
+    var want = autoFor(y);
+    if(want === true && !isCompact()) apply(true, false);
+    else if(want === false && isCompact()) apply(false, false);
+  }
+  var scrollTicking = false;
+  function onScrollAuto(){
+    if(scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(function(){ scrollTicking = false; evaluateAuto(); });
+  }
+  /* 初期状態は保存状態にかかわらず展開。読み込み時点で既に深くスクロールしている
+     （スクロール復元など）場合だけ、その位置に応じて自動判定する */
+  apply(false, false);
+  evaluateAuto();
+  window.addEventListener('scroll', onScrollAuto, {passive:true});
+  window.addEventListener('resize', onScrollAuto);
+  window.addEventListener('load', evaluateAuto);
+  toggle.addEventListener('click', function(){
+    var next = !isCompact();
+    manualHold = {compact: next, y: scrollYNow()};
+    apply(next, true);
+  });
+  /* コンパクト時にタブを選んだら、そのタブがチップ列の中央に来るよう横スクロールする。
+     公開版パッチが後付けするタブも拾えるよう、.tabs-in へのイベント委譲で処理する。
+     タブ切り替えは最上部へ戻る（showTab）ため、手動保持は解除して自動判定に戻す */
+  tabsIn.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.tabbtn') : null;
+    if(btn) window.setTimeout(function(){
+      manualHold = null;
+      evaluateAuto();
+      scrollTabIntoView(btn);
+    }, 90);
+  });
+  /* 後付けタブの追加・選択状態の変化にも追随して、選択中タブを見える位置に保つ */
+  if(window.MutationObserver){
+    var pending = false;
+    var mo = new MutationObserver(function(){
+      if(pending || !isCompact()) return;
+      pending = true;
+      window.setTimeout(function(){ pending = false; scrollActiveIntoView(); }, 60);
+    });
+    mo.observe(tabsIn, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-selected']});
+  }
+})();
 
 /* ===== 序盤・中盤タブ：フェーズ別ペア勝率ランキング（出典：BatoForge。両地方=2026-11-13〜16集計、バンソウ／ジント=2026-11-13〜14集計） ===== */
 var PHASE_PAIRS = {
