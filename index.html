@@ -1169,7 +1169,7 @@
         </div>
       </div>
     </div><!-- /toolbar-bar -->
-    <div class="datanote">ランク編成データ：<b>Balance 28</b>／対象は適格ランク <b>4,985ラン</b>（2026年12月7日〜12月9日開始分）／集計条件は30日・全ランク。編成名はコア3体の日本語名で表記し、各ユニットの％はその編成内での採用率。編成は<b>地方別</b>に分けた：各編成の代表6体についてバンソウ所属数とジント所属数を数え（両地方に所属するバトモンは両方に+1）、多い方の地方に入れた。同数の場合は編成名の核のバトモンの地方で判定。地方内は<b>batomon.com の編成ティア（S+〜E）</b>で分け、ティア内は到達率の降順。各編成の<b>「ランブック」</b>を開くと、序盤→中盤→最終盤の形の変化・育成の手順・フレックス枠・警戒したい相手編成を1画面で確認できる。ランブック内の<span class="rb-lab data">データ</span>はこの統計（採用率・10勝到達率）から機械的に算出したもの、<span class="rb-lab guide">目安</span>は統計ではなく進め方の目安。出典：<a href="https://batomon.com/comps" target="_blank" rel="noopener">batomon.com/comps</a>（取得日：2026年12月10日）</div>
+    <div class="datanote">ランク編成データ：<b>Balance 28</b>／対象は適格ランク <b>4,985ラン</b>（2026年12月7日〜12月9日開始分）／集計条件は30日・全ランク。編成名はコア3体の日本語名で表記し、各ユニットの％はその編成内での採用率。編成は<b>地方別</b>に分けた：各編成の代表6体についてバンソウ所属数とジント所属数を数え（両地方に所属するバトモンは両方に+1）、多い方の地方に入れた。同数の場合は編成名の核のバトモンの地方で判定。地方内は<b>batomon.com の編成ティア（S+〜E）</b>で分け、ティア内は到達率の降順。各編成の<b>「ランブック」</b>を開くと、コアから代表6体までの組み立て・育成の手順・フレックス枠・警戒したい相手編成を1画面で確認できる。ランブック内の<span class="rb-lab data">データ</span>はこの統計（採用率・10勝到達率）から機械的に算出したもの、<span class="rb-lab guide">目安</span>は統計ではなく進め方の目安。出典：<a href="https://batomon.com/comps" target="_blank" rel="noopener">batomon.com/comps</a>（取得日：2026年12月10日）</div>
 
     <div class="filter-panel" aria-label="編成の絞り込み（ページ内）">
       <div class="fp-title">絞り込み</div>
@@ -3062,11 +3062,11 @@ function runbookHtml(c){
     ? threats.map(function(x){ return '<b>' + escHtml(x.name_jp) + '</b>（10勝到達率 ' + x.finish.toFixed(1) + '%）'; }).join('、')
     : 'この地方で10勝到達率がこの編成より高い編成はない（地方内トップ）。';
   return '<div class="rb-phases">'
-    + '<div class="rb-phase"><div class="rb-ph">序盤<span class="rb-lab data">データ</span></div><p>' + names(coreUnits) + '</p><span class="rb-sub">採用率100%のコア3体</span></div>'
+    + '<div class="rb-phase"><div class="rb-ph">コア3体<span class="rb-lab data">データ</span></div><p>' + names(coreUnits) + '</p><span class="rb-sub">採用率100%の核</span></div>'
     + '<span class="rb-arrow" aria-hidden="true">→</span>'
-    + '<div class="rb-phase"><div class="rb-ph">中盤<span class="rb-lab data">データ</span></div><p>' + midNames + '</p><span class="rb-sub">' + (midUnits.length ? 'コア＋採用率50%以上の枠まで固まった形' : 'コア以外の枠はまだ流動的') + '</span></div>'
+    + '<div class="rb-phase"><div class="rb-ph">コア＋準コア<span class="rb-lab data">データ</span></div><p>' + midNames + '</p><span class="rb-sub">' + (midUnits.length ? 'コア＋採用率50%以上の枠' : 'コア以外の枠はまだ流動的') + '</span></div>'
     + '<span class="rb-arrow" aria-hidden="true">→</span>'
-    + '<div class="rb-phase"><div class="rb-ph">最終盤<span class="rb-lab data">データ</span></div><p>' + names(c.units) + '</p><span class="rb-sub">代表6体（編成カードの並び）</span></div>'
+    + '<div class="rb-phase"><div class="rb-ph">代表6体<span class="rb-lab data">データ</span></div><p>' + names(c.units) + '</p><span class="rb-sub">編成カードの並び</span></div>'
     + '</div>'
     + '<div class="rb-row"><span class="rb-k">育成の手順<span class="rb-lab guide">目安</span></span><ol>' + steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol></div>'
     + '<div class="rb-row"><span class="rb-k">フレックス枠（入れ替え枠）<span class="rb-lab data">データ</span></span><p>' + (flexUnits.length ? flexUnits.map(function(u){ return '<b>' + escHtml(u.jp || u.en) + '</b>（採用率 ' + u.presence.toFixed(1) + '%）'; }).join('、') + '。採用率100%でない枠は、引けたバトモンに合わせて入れ替える前提の枠。' : '全枠が採用率100%で、入れ替え枠はない。') + '</p></div>'
@@ -3105,7 +3105,7 @@ function compCardHtml(c){
     + '</div></div>'
     + '<div class="unit-strip">'+units+'</div>'
     + '<div class="comp-foot">最多トレーナー：<b>'+(c.trainer_jp||c.trainer_en)+'</b>（'+c.trainer_runs+'ラン）／プレイヤー数：'+c.players.toLocaleString()+'人／使用率：'+c.play_rate.toFixed(1)+'%</div>'
-    + '<button type="button" class="rb-toggle" aria-expanded="false">ランブック（序盤→最終盤の進め方）<span class="tt-arrow" aria-hidden="true">▼</span></button>'
+    + '<button type="button" class="rb-toggle" aria-expanded="false">ランブック（コア→代表6体の組み立て）<span class="tt-arrow" aria-hidden="true">▼</span></button>'
     + '<div class="rb-panel" hidden>' + runbookHtml(c) + '</div>'
     + '</article>';
 }
