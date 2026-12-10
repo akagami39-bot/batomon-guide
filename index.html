@@ -2555,8 +2555,13 @@ document.querySelectorAll('.tabbtn').forEach(function(b){
    - 閾値にはヒステリシスを持たせる：コンパクト化は nav の自然位置＋56px、
      展開は nav の自然位置−24px。間（80px幅）では直前の状態を保ち、ガタつきを防ぐ。
    - 手動の「一覧を表示／一覧を隠す」も従来通り使える。手動切替直後はその状態を保持し
-     （manualHold）、自動判定と一致する境界に達するか、保持位置から 160px 以上
-     スクロールしたら保持を解除して自動判定に戻る。 */
+     （manualHold）、自動判定と一致する境界に達するか、保持位置から大きく
+     スクロールしたら保持を解除して自動判定に戻る。
+   - 保持を解く距離は nav の高さ変化分より十分大きく取ること。展開／収納で nav の
+     高さが数百px変わると、ブラウザのスクロールアンカリングが scrollY をその分だけ
+     ずらすため、距離が小さいと「押した瞬間に自動判定へ戻って再び畳まれる」不具合になる
+     （160px 時代に実際に発生した）。あわせて切替直後に保持位置を取り直し、
+     アンカリング由来のずらしを保持位置へ吸収する。 */
 (function(){
   var KEY = 'batomon-tabs-compact';
   var nav = document.querySelector('nav.tabs');
@@ -2615,7 +2620,9 @@ document.querySelectorAll('.tabbtn').forEach(function(b){
     return null;
   }
   var manualHold = null;
-  var HOLD_DISTANCE = 160;
+  /* nav の高さ変化（展開↔コンパクトで最大数百px）によるスクロールアンカリングの
+     ずらしでは保持が解けないよう、解除距離はその変化分より十分大きく取る */
+  var HOLD_DISTANCE = 720;
   function evaluateAuto(){
     var y = scrollYNow();
     if(manualHold){
@@ -2647,8 +2654,15 @@ document.querySelectorAll('.tabbtn').forEach(function(b){
   window.addEventListener('load', evaluateAuto);
   toggle.addEventListener('click', function(){
     var next = !isCompact();
-    manualHold = {compact: next, y: scrollYNow()};
+    var hold = {compact: next, y: scrollYNow()};
+    manualHold = hold;
     apply(next, true);
+    /* 展開／収納で nav の高さが変わるとスクロールアンカリングが scrollY をずらす。
+       そのずらしをユーザーのスクロールと誤認して保持を解かないよう、切替直後の
+       位置を取り直して保持位置に吸収する（保持オブジェクトが差し替わっていたら何もしない） */
+    var rebase = function(){ if(manualHold === hold) hold.y = scrollYNow(); };
+    window.requestAnimationFrame(rebase);
+    window.setTimeout(rebase, 180);
   });
   /* コンパクト時にタブを選んだら、そのタブがチップ列の中央に来るよう横スクロールする。
      公開版パッチが後付けするタブも拾えるよう、.tabs-in へのイベント委譲で処理する。
