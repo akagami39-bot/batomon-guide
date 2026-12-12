@@ -124,7 +124,7 @@
   .badge.r-Rare{background:var(--r-rare);} .badge.r-SuperRare{background:var(--r-super);}
   .badge.r-Legendary{background:var(--r-legendary);} .badge.r-Mythical{background:var(--r-mythical);}
   .badge.r-Event{background:var(--r-event);} .badge.r-none{background:var(--special);}
-  /* ティアバッジ：色はティア表タブの .tchip と同じ（S=#c07f0a／A=accent／B=jinto／C=bansou／D=special／データ不足=ink2） */
+  /* ティアバッジ：色はバトモンティアタブの .tchip と同じ（S=#c07f0a／A=accent／B=jinto／C=bansou／D=special／データ不足=ink2） */
   .tbadge{font-size:.66rem;font-weight:900;border-radius:4px;padding:.08rem .42rem;color:#fff;line-height:1.5;white-space:nowrap;}
   .tbadge.tier-S{background:#c07f0a;} .tbadge.tier-A{background:var(--accent);} .tbadge.tier-B{background:var(--jinto);}
   .tbadge.tier-C{background:var(--bansou);} .tbadge.tier-D{background:var(--special);} .tbadge.tier-none{background:var(--ink2);}
@@ -1004,20 +1004,20 @@
     <button type="button" class="tabs-toggle" id="tabsToggle" aria-expanded="true" aria-controls="tabsIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span id="tabsToggleLabel">一覧を隠す</span><span class="tabs-toggle-arrow" id="tabsToggleArrow" aria-hidden="true">▲</span></button>
     <div class="tabs-in" role="tablist" id="tabsIn">
     <button class="tabbtn" role="tab" id="tabbtn-dex" aria-selected="true" aria-controls="page-dex" data-tab="dex">バトモン図鑑</button>
-    <button class="tabbtn" role="tab" id="tabbtn-howto" aria-selected="false" aria-controls="page-howto" data-tab="howto">遊び方</button>
     <button class="tabbtn" role="tab" id="tabbtn-trainers" aria-selected="false" aria-controls="page-trainers" data-tab="trainers">トレーナー</button>
-    <button class="tabbtn" role="tab" id="tabbtn-comps" aria-selected="false" aria-controls="page-comps" data-tab="comps">編成</button>
+    <button class="tabbtn" role="tab" id="tabbtn-tiers" aria-selected="false" aria-controls="page-tiers" data-tab="tiers">バトモンティア</button>
+    <button class="tabbtn" role="tab" id="tabbtn-comps" aria-selected="false" aria-controls="page-comps" data-tab="comps">編成ティア</button>
+    <button class="tabbtn" role="tab" id="tabbtn-phase" aria-selected="false" aria-controls="page-phase" data-tab="phase">序盤・中盤</button>
     <button class="tabbtn" role="tab" id="tabbtn-builder" aria-selected="false" aria-controls="page-builder" data-tab="builder">編成ビルダー</button>
-    <button class="tabbtn" role="tab" id="tabbtn-run" aria-selected="false" aria-controls="page-run" data-tab="run">ラン記録</button>
+    <button class="tabbtn" role="tab" id="tabbtn-pair" aria-selected="false" aria-controls="page-pair" data-tab="pair">相性探索</button>
     <button class="tabbtn" role="tab" id="tabbtn-cmp" aria-selected="false" aria-controls="page-cmp" data-tab="cmp">比較</button>
     <button class="tabbtn" role="tab" id="tabbtn-cd" aria-selected="false" aria-controls="page-cd" data-tab="cd">CD計算</button>
-    <button class="tabbtn" role="tab" id="tabbtn-pair" aria-selected="false" aria-controls="page-pair" data-tab="pair">相性探索</button>
-    <button class="tabbtn" role="tab" id="tabbtn-tiers" aria-selected="false" aria-controls="page-tiers" data-tab="tiers">ティア表</button>
-    <button class="tabbtn" role="tab" id="tabbtn-phase" aria-selected="false" aria-controls="page-phase" data-tab="phase">序盤・中盤</button>
+    <button class="tabbtn" role="tab" id="tabbtn-run" aria-selected="false" aria-controls="page-run" data-tab="run">ラン記録</button>
     <button class="tabbtn" role="tab" id="tabbtn-trinkets" aria-selected="false" aria-controls="page-trinkets" data-tab="trinkets">トリンケット</button>
     <button class="tabbtn" role="tab" id="tabbtn-items" aria-selected="false" aria-controls="page-items" data-tab="items">アイテム</button>
     <button class="tabbtn" role="tab" id="tabbtn-events" aria-selected="false" aria-controls="page-events" data-tab="events">イベント</button>
     <button class="tabbtn" role="tab" id="tabbtn-glossary" aria-selected="false" aria-controls="page-glossary" data-tab="glossary">用語集</button>
+    <button class="tabbtn" role="tab" id="tabbtn-howto" aria-selected="false" aria-controls="page-howto" data-tab="howto">遊び方</button>
     <button class="tabbtn" role="tab" id="tabbtn-history" aria-selected="false" aria-controls="page-history" data-tab="history">アプデ履歴</button>
     <button class="tabbtn" role="tab" id="tabbtn-download" aria-selected="false" aria-controls="page-download" data-tab="download">ダウンロード</button>
     <button class="tabbtn" role="tab" id="tabbtn-board" aria-selected="false" aria-controls="page-board" data-tab="board">みんなの編成</button>
@@ -1206,7 +1206,7 @@
     </div><!-- /toolbar-bar -->
     <div class="datanote">ランク編成データ：<b>Balance 28</b>／対象は適格ランク <b>4,974ラン</b>（2026年12月9日〜12月11日開始分）／集計条件は30日・全ランク。編成名はコア3体の日本語名で表記し、各ユニットの％はその編成内での採用率。編成は<b>地方別</b>に分けた：各編成の代表6体についてバンソウ所属数とジント所属数を数え（両地方に所属するバトモンは両方に+1）、多い方の地方に入れた。同数の場合は編成名の核のバトモンの地方で判定。地方内は<b>batomon.com の編成ティア（S+〜E）</b>で分け、ティア内は到達率の降順。各編成の<b>「ランブック」</b>を開くと、コアから代表6体までの組み立て・育成の手順・フレックス枠・警戒したい相手編成を1画面で確認できる。ランブック内の<span class="rb-lab data">データ</span>はこの統計（採用率・10勝到達率）から機械的に算出したもの、<span class="rb-lab guide">目安</span>は統計ではなく進め方の目安。出典：<a href="https://batomon.com/comps" target="_blank" rel="noopener">batomon.com/comps</a>（取得日：2026年12月12日）</div>
 
-    <div class="filter-panel" aria-label="編成の絞り込み（ページ内）">
+    <div class="filter-panel" aria-label="編成ティアの絞り込み（ページ内）">
       <div class="fp-title">絞り込み</div>
       <div class="tr-controls">
         <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2);">地方</span>
@@ -1395,7 +1395,7 @@
       <p class="hist-lead">2〜3体を選ぶと、価格・タイプ・CD・レベル別の数値・効果文を1枚の表に並べる。数値の行は<b>一番良い値に色</b>が付く（CDは短い方、数値・発動回数は大きい方）。進化ラインのバトモンは、選んだあとに<b>形態ボタン</b>で進化前／進化形を切り替えて比べられる。</p>
       <div class="cmp-controls" id="cmpControls"></div>
       <div class="cmp-tablewrap" id="cmpWrap"></div>
-      <p class="tl-note">色の見方：<b>緑のセル＝その行で一番良い値</b>。同点の場合は全員に色が付く。価格は安い方が良いとは限らないため色は付けず、参考として並べている。ティア・勝率はティア表（Balance 28／全地方合算）と同じ値。</p>
+      <p class="tl-note">色の見方：<b>緑のセル＝その行で一番良い値</b>。同点の場合は全員に色が付く。価格は安い方が良いとは限らないため色は付けず、参考として並べている。ティア・勝率はバトモンティア（Balance 28／全地方合算）と同じ値。</p>
     </section>
   </div>
 </div>
@@ -1497,7 +1497,7 @@
 
 <div class="tabpage" id="page-pair" role="tabpanel" aria-labelledby="tabbtn-pair" hidden>
   <div class="pagewrap">
-    <div class="datanote">核になる組み合わせから探す<b>ペア・コア相性探索</b>。編成統計と図鑑の効果文は、編成タブ・図鑑タブと同じデータを使う。</div>
+    <div class="datanote">核になる組み合わせから探す<b>ペア・コア相性探索</b>。編成統計と図鑑の効果文は、編成ティアタブ・図鑑タブと同じデータを使う。</div>
     <section class="tl-sec" id="tl-pair" aria-label="ペア・コア相性探索">
       <h2 class="hist-sec">ペア・コア相性探索</h2>
       <p class="hist-lead">6体の完成形ではなく、<b>核になる組み合わせ（2体のペア／3体・4体のコア）</b>から探すための道具。編成統計から数えたものには<span class="rb-lab data">データ</span>、効果文の噛み合いから機械的に判定したものには<span class="rb-lab guide">シナジー（目安）</span>の印を付けた。<b>「シナジー（目安）」は実測の相性データではなく</b>、図鑑の効果文（状態の付与と反応・タイプ強化）から判定した編集版。</p>
@@ -1575,7 +1575,7 @@
     <h2 class="hist-sec">バトモン編（地方別）</h2>
     <p class="hist-lead">図鑑に掲載済みの144体のうち、タマゴ2体（ドラゴンエッグ・パープルエッグ）を除く142体から、進化ラインのあるバトモンは<b>最終進化形だけ</b>を表示した129体を、地方所属でバンソウ／ジントに振り分けた単体ティア表（進化前の13体は載せていない）。両地方所属の17体は両方に載るため、2表の合計は146件になる。ティア内は勝率の降順。各カードには、その地方での<b>順位（勝率順）</b>と、前回（Balance 27）からの<b>ティア変動（▲＝上昇／▼＝下降）</b>も併記し、前回ティアがなかったものには「前回なし」の印を付けた。データ不足でも前回ティアがあるものは「前回」バッジで前回ティアを参照表示する。</p>
 
-    <div class="filter-panel" aria-label="ティア表の絞り込み（ページ内）">
+    <div class="filter-panel" aria-label="バトモンティアの絞り込み（ページ内）">
       <div class="fp-title">絞り込み</div>
       <div class="tr-controls">
         <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2);">地方</span>
@@ -1613,7 +1613,7 @@
       <button type="button" class="chip" data-phase="late" aria-pressed="false">終盤（9〜12日目）</button>
     </div>
     <div class="ph-list" id="phaseList"></div>
-    <div class="datanote">データ出典：BatoForge（<span id="phasePeriod">集計期間 2026年11月13日〜16日、両地方合算</span>）。この勝率はBatoForge独自の日次集計で、図鑑・ティア表の勝率（batomon.com集計）とは別の指標です。</div>
+    <div class="datanote">データ出典：BatoForge（<span id="phasePeriod">集計期間 2026年11月13日〜16日、両地方合算</span>）。この勝率はBatoForge独自の日次集計で、図鑑・バトモンティアの勝率（batomon.com集計）とは別の指標です。</div>
   </div>
 </div>
 
@@ -2111,7 +2111,7 @@ function badges(d){
   if(d.rarity && d.rarity!=="—"){ h += '<span class="badge r-'+rarityClass(d.rarity)+'">'+RARITY_JP[d.rarity]+'</span>'; }
   return h;
 }
-/* ティアバッジ（ティア表タブの TIER_MON をそのまま使う。勝率は全地方合算のため、
+/* ティアバッジ（バトモンティアタブの TIER_MON をそのまま使う。勝率は全地方合算のため、
    地方ごとのバッジには所属地方のラベルを付け、両地方所属は両方出す）。
    タマゴ2体などティアデータ自体が無いバトモンはバッジを出さない。
    前回（Balance 27）のティア TIER_MON_PREV との併記ルール：
@@ -2160,7 +2160,7 @@ function tierNoteHtml(d){
     if(pv) return '<p class="tier-note">Balance 28 ではデータ不足のため、前回（Balance 27）の <b>'+pv+'ティア</b> を参照表示しています（現行のティア・勝率・観測数は未公表）</p>';
     return '<p class="tier-note">ティアはデータ不足（batomon.com で観測不足のため、ティア・勝率・観測数は未公表）</p>';
   }
-  var h = '<p class="tier-note">ティア表の勝率（全地方合算） <b>'+st.wr.toFixed(1)+'%</b> ・ 観測数 '+st.obs.toLocaleString();
+  var h = '<p class="tier-note">バトモンティアの勝率（全地方合算） <b>'+st.wr.toFixed(1)+'%</b> ・ 観測数 '+st.obs.toLocaleString();
   if(pv && pv !== st.t) h += ' ・ 前回（Balance 27）は '+pv+'ティア';
   return h + '</p>';
 }
@@ -3074,7 +3074,7 @@ function trainerRecRow(regionKey, label, c){
   if(!c) return '<div class="tr-rec-row">'+head+'<span class="tr-rec-none">該当データなし</span></div>';
   var id = compId(c);
   return '<div class="tr-rec-row">'+head
-    + '<a class="reclink" href="#'+id+'" data-comp="'+id+'" aria-label="編成タブで「'+c.name_jp+'」を見る">'+c.name_jp+'</a>'
+    + '<a class="reclink" href="#'+id+'" data-comp="'+id+'" aria-label="編成ティアタブで「'+c.name_jp+'」を見る">'+c.name_jp+'</a>'
     + '<span class="tr-rec-rate">10勝達成率 '+c.finish.toFixed(1)+'%</span></div>';
 }
 /* Trainer availability by region, from each trainer page's Availability (Regions) on batomon.com:
@@ -3669,7 +3669,7 @@ var CAT_SECTIONS = [
   {key:"Legendary", jp:"レジェンダリー", en:"LEGENDARY"},
   {key:"Mythical", jp:"ミシカル", en:"MYTHICAL"}
 ];
-/* トリンケットのティアバッジ（ティア表タブの TIER_TRINKET をそのまま使う）。
+/* トリンケットのティアバッジ（バトモンティアタブの TIER_TRINKET をそのまま使う）。
    ティアデータがある89件だけに出す。前回（Balance 27）のティア TIER_TRINKET_PREV との
    併記ルールはバトモンと同じ：変わったら「前回→現行」、現行がデータ不足で前回があれば
    「前回Xティア」を薄い色で参照表示、両方なければ「データ不足」。
@@ -5145,7 +5145,7 @@ document.addEventListener('keydown', function(e){
 
 /* ===== シナジーチェッカー（バトモン対決専用の噛み合い診断） =====
    「噛み合っている点」は2種類：
-   ・実績＝編成タブの18編成の統計で、実際に一緒に使われているペア／コア（相性探索タブと同じ集計）。
+   ・実績＝編成ティアタブの18編成の統計で、実際に一緒に使われているペア／コア（相性探索タブと同じ集計）。
    ・効果文ベースの目安＝図鑑の効果文から機械的に拾う、このゲーム固有の噛み合い
      （発動シナジー／タイプシナジー／状態シナジー／シールド連鎖／CD支援／キャスト連動／コピー召喚・コピー元）。
    「噛み合っていない点」は、効果の対象や発動条件の相方が編成内にいない場合の指摘で、
@@ -5212,7 +5212,7 @@ function bdTrigAt(d, shiny){
   var f = d.st && (shiny ? d.st.s : d.st.n);
   return (f && f.t) ? f.t : null;
 }
-/* 実績シナジー：編成タブの18編成（今の地方の分だけ）から、編成内のペア／コアの実績を拾う。
+/* 実績シナジー：編成ティアタブの18編成（今の地方の分だけ）から、編成内のペア／コアの実績を拾う。
    相性探索タブと同じ集計（代表6体に一緒にいるか、コア3体がそろっているか）で、
    効果文ベースの「目安」とは区別して「実績」ラベルで返す。 */
 function bdCompSynergyGoods(){
@@ -5712,7 +5712,7 @@ function bdRenderDiag(){
       + good.map(function(g){
         return '<li class="bd-diag-good-item"><span class="bd-diag-good-mark">✓ </span><span class="bd-diag-good-lab' + (g.data ? ' data' : '') + '">' + g.label + '</span>' + g.text + '</li>';
       }).join('') + '</ul>'
-      + '<p class="bd-diag-note">「実績」は編成タブの統計（全18編成）で実際に一緒に使われている組み合わせ。その他のラベルは、図鑑の効果文から判定した目安。</p></div>';
+      + '<p class="bd-diag-note">「実績」は編成ティアタブの統計（全18編成）で実際に一緒に使われている組み合わせ。その他のラベルは、図鑑の効果文から判定した目安。</p></div>';
   } else {
     /* 噛み合っている点が1つも検出されなかった場合は、無表示にせず「シナジー無し」と明記する */
     html += '<div class="bd-diag-good"><p class="bd-diag-good-h">噛み合っている点</p><p class="bd-diag-none"><b>シナジー無し</b>（噛み合っている点は検出されなかった）</p></div>';
@@ -7775,7 +7775,7 @@ function tlRenderBp(){
 
 /* --- 5. ペア・コア相性探索 ---
    コア一覧（2体はコア同士、3体・4体は代表6体から集計）と相方・3体目・4体目の候補は、
-   編成タブの統計（COMPS）から機械的に集計した「データ」。
+   編成ティアタブの統計（COMPS）から機械的に集計した「データ」。
    「効果が噛み合う相方」は効果文の噛み合い（状態の付与と反応・タイプ強化）から判定した
    「シナジー（目安）」で、実測の相性データではないことを結果欄にも明記する。 */
 function pairMonChip(d){
@@ -7813,9 +7813,9 @@ function pairApplyFilters(){
   pairRender();
 }
 var PAIR_CORE_NOTES = {
-  2: '編成タブの全18編成（Balance 28）で、コア3体同士の組み合わせが何編成で使われたかを数えたもの。煩雑にならないよう<b>上位12組だけ</b>を表示する（全組み合わせ表にはしていない）。',
-  3: '編成タブの全18編成（Balance 28）の<b>代表6体</b>から、3体の組み合わせが何編成で一緒に使われたかを数えたもの。使われた編成が多い順に<b>上位12組だけ</b>を表示する。',
-  4: '編成タブの全18編成（Balance 28）の<b>代表6体</b>から、4体の組み合わせが何編成で一緒に使われたかを数えたもの。使われた編成が多い順に<b>上位12組だけ</b>を表示する。'
+  2: '編成ティアタブの全18編成（Balance 28）で、コア3体同士の組み合わせが何編成で使われたかを数えたもの。煩雑にならないよう<b>上位12組だけ</b>を表示する（全組み合わせ表にはしていない）。',
+  3: '編成ティアタブの全18編成（Balance 28）の<b>代表6体</b>から、3体の組み合わせが何編成で一緒に使われたかを数えたもの。使われた編成が多い順に<b>上位12組だけ</b>を表示する。',
+  4: '編成ティアタブの全18編成（Balance 28）の<b>代表6体</b>から、4体の組み合わせが何編成で一緒に使われたかを数えたもの。使われた編成が多い順に<b>上位12組だけ</b>を表示する。'
 };
 function pairCoreListN(n){
   var map = {};
@@ -7878,7 +7878,7 @@ function pairExtendHtml(baseEns, add){
   var list = pairExtend(baseEns, add);
   if(!list.length) return '<p class="tl-note">' + (pairFilterActive()
     ? '選んだ地方・タイプの条件に合う候補は、編成統計（全18編成）にはない。'
-    : '編成タブの統計（全18編成）には、この組み合わせを含む編成がない。') + '</p>';
+    : '編成ティアタブの統計（全18編成）には、この組み合わせを含む編成がない。') + '</p>';
   return '<div class="pair-grid">' + list.map(function(p){
     var mons = p.ens.map(function(en){ return pairMonChip(byEn[en]); }).join('<span class="pair-plus">＋</span>');
     return '<div class="pair-card"><div class="pair-mons">' + mons + '</div>'
@@ -7948,7 +7948,7 @@ function pairRender(){
         }).join('') + '</div>'
       : '<p class="tl-note">' + (pairFilterActive()
           ? '選んだ地方・タイプの条件に合う相方は、編成統計（全18編成）にはない。'
-          : '編成タブの統計（全18編成）には、このバトモンが入った編成がない。') + '</p>';
+          : '編成ティアタブの統計（全18編成）には、このバトモンが入った編成がない。') + '</p>';
     html += '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">一緒に使われる相方（2体）<span class="rb-lab data">データ</span></div>' + dataHtml + '</div>'
       + '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">3体のコア候補<span class="rb-lab data">データ</span></div>' + pairExtendHtml(base, 2) + '</div>'
       + '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">4体のコア候補<span class="rb-lab data">データ</span></div>' + pairExtendHtml(base, 3) + '</div>';
@@ -7964,7 +7964,7 @@ function pairRender(){
       }).join('') + '</div>'
     : '<p class="tl-note">効果文の噛み合い（状態の付与と反応・タイプ強化）では、候補が見つからなかった。</p>';
   html += '<div class="pair-sec"><div class="tl-group-lbl" style="font-size:.92rem;color:var(--ink);">効果が噛み合う相方<span class="rb-lab guide">シナジー（目安）</span></div>' + synHtml
-    + '<p class="tl-note">「シナジー（目安）」は公開統計ではなく、図鑑の効果文から機械的に判定した編集版で、実際の勝率ベースの相性ではない。並びはティア表の勝率順。</p></div>';
+    + '<p class="tl-note">「シナジー（目安）」は公開統計ではなく、図鑑の効果文から機械的に判定した編集版で、実際の勝率ベースの相性ではない。並びはバトモンティアの勝率順。</p></div>';
   out.innerHTML = html;
 }
 (function pairInit(){
