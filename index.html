@@ -6,20 +6,20 @@
 <meta name="color-scheme" content="light dark" />
 <title>バトモン図鑑 日本語版</title>
 <meta name="description" content="『バトモン対決（Batomon Showdown）』日本語版の攻略サイト。図鑑・トレーナー勝率・編成ティア・バトモンティアを毎日更新。編成ビルダー、相性探索、CD計算、トリンケット・イベント・用語集も。" />
-<link rel="canonical" href="https://akagami39-bot.github.io/batomon-guide/" />
-<link rel="icon" type="image/png" href="https://akagami39-bot.github.io/batomon-guide/favicon.png" />
+<link rel="canonical" href="https://batomon-zukan.github.io/batomon-guide/" />
+<link rel="icon" type="image/png" href="https://batomon-zukan.github.io/batomon-guide/favicon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="バトモン図鑑 日本語版" />
 <meta property="og:title" content="バトモン図鑑 日本語版｜バトモン対決 攻略" />
 <meta property="og:description" content="図鑑・トレーナー勝率・編成ティアを毎日更新。編成ビルダーで組んだ編成もそのまま共有できるよ。" />
-<meta property="og:url" content="https://akagami39-bot.github.io/batomon-guide/" />
-<meta property="og:image" content="https://akagami39-bot.github.io/batomon-guide/og-image.png" />
+<meta property="og:url" content="https://batomon-zukan.github.io/batomon-guide/" />
+<meta property="og:image" content="https://batomon-zukan.github.io/batomon-guide/og-image.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ja_JP" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://akagami39-bot.github.io/batomon-guide/og-image.png" />
+<meta name="twitter:image" content="https://batomon-zukan.github.io/batomon-guide/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@700;800&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -5824,7 +5824,7 @@ function bdShareCode(){
     + (nameSeg ? ';' + nameSeg : '');
 }
 /* 共有リンクの公開先アドレス（固定文字列。ページ自身のアドレスは iframe 内では共有用にならないため使わない） */
-var BD_PUBLIC_URL = 'https://akagami39-bot.github.io/batomon-guide/';
+var BD_PUBLIC_URL = 'https://batomon-zukan.github.io/batomon-guide/';
 function bdShareUrl(){
   /* 公開サイトのアドレスに #team=… を付けた完全なリンク。開くと編成が復元される */
   return BD_PUBLIC_URL + '#' + bdShareCode();
@@ -6342,7 +6342,7 @@ function bdBuildShareImage(){
     ctx.font = '700 24px "Zen Kaku Gothic New", sans-serif';
     ctx.fillText('バトモン図鑑 日本語版', 0.862 * W, 0.842 * H);
     ctx.font = '700 20px "Zen Kaku Gothic New", sans-serif';
-    ctx.fillText('akagami39-bot.github.io/batomon-guide', 0.862 * W, 0.866 * H);
+    ctx.fillText('batomon-zukan.github.io/batomon-guide', 0.862 * W, 0.866 * H);
     ctx.textAlign = 'left';
     return new Promise(function(resolve){
       if(canvas.toBlob){ canvas.toBlob(function(b){ resolve(b); }, 'image/png'); }
@@ -6930,7 +6930,7 @@ function rnFooter(ctx, W, H){
   ctx.fillText('#バトモン図鑑 #バトモン対決 #BatomonShowdown', W / 2, H - 64);
   ctx.fillStyle = '#c9f5ec';
   ctx.font = '700 28px "Zen Kaku Gothic New", sans-serif';
-  ctx.fillText('akagami39-bot.github.io/batomon-guide', W / 2, H - 26);
+  ctx.fillText('batomon-zukan.github.io/batomon-guide', W / 2, H - 26);
   ctx.textAlign = 'left';
 }
 /* 共有用のラン記録画像（大きな表示）：段階[from, to)を縦に並べ、各段階の見出し帯＋2×3パーティー＋地方・トレーナーを入れた絵をその場で生成する。
